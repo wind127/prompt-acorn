@@ -13,6 +13,16 @@ Tested on 21 December 2026 on Windows 11 x64 build 22631, Ryzen 5 4600H, Node 22
 
 [Machine-readable checks](checks.json) · [Search fixture and earlier run](search.md) · [Shortcut samples and timing boundary](hotkey.md) · [AI results, failures and frozen prompts](ai.md) · [Reproduction instructions](development.md)
 
+## Single-file Windows EXE
+
+We downloaded the [public EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe) and verified all 161,655,201 bytes against the SHA-256 of the tested local build. The [single-file test](../scripts/verify-single.py) launched it with no arguments in a folder containing only that file. The folder name included Chinese characters and a space. Only Windows directories were on the launcher's PATH.
+
+On a private Windows desktop the main window appeared in 8.3 seconds and took 11.8 seconds to open after a restart. The [recorded run](single-file.json) reports elapsed time to a visible window on one machine. It excludes download time and browser or Windows reputation prompts.
+
+Each of the 184 extracted files matched the ZIP by SHA-256. A helper used the ZIP's library module to prepare a record and its history. We checked that the app held that database open, wrote another record through the EXE's bundled library module and verified both records after restarting.
+
+Launching the EXE again while the app was hidden restored the same window. The second launcher exited normally. The test desktop had no Explorer tray, so the test stopped the main Electron process with exit code 23 to exercise interruption and cleanup. An early build left mapped files behind while the GPU process was still exiting. The launcher now waits 2.5 seconds after the app exits. Both launches left zero files in the isolated temporary directories. The test did not click **Quit** or simulate a machine losing power.
+
 ## Public download and reinstall
 
 We tested the published ZIP again through the [installer on main](../scripts/install.ps1). A single slow download was on track to exceed the timeout. The updated installer fetches up to six 4 MiB parts at once and retries a failed part. The [network test](../tests/download.test.ts) uses a local server to send parts out of order and fail one request on purpose.
@@ -31,4 +41,4 @@ The shortcut tests used the registered callback and a separate window in the sam
 
 The installation check used a clean directory and a clean profile on an existing Windows installation. It confirmed the window, wrote synthetic data through the packaged library, closed the window and terminated only the isolated test job before reinstalling. The first release has no previous public version to upgrade from. The two install prompts refer to the same installer. No independent third-party assistant was tested.
 
-The ZIP is unsigned. Check the [release manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/SHA256SUMS.txt) before extracting it. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.
+Both builds are unsigned. Check the [EXE checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe.sha256) or the [ZIP manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/SHA256SUMS.txt) before use. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.

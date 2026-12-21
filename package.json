@@ -17,7 +17,8 @@
     "test": "tsx --test tests/*.test.ts",
     "bench": "tsx eval/search.ts",
     "smoke": "node scripts/smoke.cjs",
-    "pack:win": "npm run build && node scripts/pack.cjs"
+    "pack:win": "npm run build && node scripts/pack.cjs",
+    "pack:single": "node scripts/pack-single.cjs"
   },
   "devDependencies": {
     "@ffmpeg-installer/ffmpeg": "^1.1.0",

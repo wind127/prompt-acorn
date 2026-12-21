@@ -34,6 +34,20 @@ python scripts/verify-install.py
 
 The packer builds a new directory inside `release/`, embeds the app icon and version, and creates a ZIP and SHA-256 manifest. It includes Electron, the Windows focus library, bundled UI, licenses and runtime files. The binary is unsigned. The second command checks installation and reinstallation in a disposable Windows desktop using the ZIP and manifest. It needs Python 3 and the development dependencies. To run the UI flow against the unpacked release, pass the full path of its executable to `node scripts/smoke.cjs`.
 
+## Build the single-file EXE
+
+Start with the ZIP and `SHA256SUMS.txt` from `npm run pack:win`. Use the Unicode compiler from [NSIS 3.13](https://nsis.sourceforge.io/Download). For the [3.13 ZIP](https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip), the SHA-256 we used was `ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8`. Extract it under `work/compiler/` or use `makensis.exe` on your PATH and skip the first line.
+
+```powershell
+$env:MAKENSIS = (Resolve-Path work/compiler/nsis-3.13/Bin/makensis.exe).Path
+npm run pack:single
+python scripts/verify-single.py
+```
+
+The [packer](../scripts/pack-single.cjs) checks the ZIP against its manifest and the app metadata against the project version. It writes the EXE and a separate `.exe.sha256` file to `release/`. Move any previous EXE and checksum out of that directory before rebuilding the same version. Only the EXE is needed to run the app.
+
+The [launcher](../scripts/portable.nsi) expands its bundled files into a fresh [NSIS temporary directory](https://nsis.sourceforge.io/Docs/Chapter4.html#varpluginsdir) and waits for the app. Closing the window hides it in the tray. Choose **Quit** to exit and let the launcher remove the temporary files. The library stays in `%APPDATA%\PromptAcorn` across launches. Both Windows packages are unsigned.
+
 ## Project map
 
 - [Main process](../src/main.ts) owns windows, file dialogs and network requests. [Preload](../src/preload.ts) exposes only [typed operations](../src/contract.ts) to the renderer.

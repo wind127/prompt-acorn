@@ -4,7 +4,9 @@
 
 写文章、写代码、做研究时，好用的提示词常常散落在旧对话里。按 **Ctrl + Alt + Space**，先记下半句话，继续手头的事。哪怕后来换了标题、改了措辞，搜最初的原话，依然能找到你选定的版本。
 
-**[下载 Windows x64 便携版](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip)**　·　[一句话安装](#一句话安装)　·　[15 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)　·　[English](README.md)
+**[下载 Windows x64 单文件 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe)** · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [一句话安装](#一句话安装) · [15 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [English](README.md)
+
+下载单文件 EXE（154 MiB），双击后稍等几秒即可打开。程序会自动解压到临时目录，无需手动解压、安装或管理员权限。文件未签名，可先[核对校验值](INSTALL.md#直接运行单文件-exe)。
 
 [![在橡果签中搜索「别猜」，从原话找到会后行动清单，在下方填入新一周的会议记录。](docs/media/chinese.png)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)
 
@@ -12,13 +14,13 @@
 
 ## 一句话安装
 
-把这句话复制给能在本机执行命令的 AI 助手。
+若要安装 ZIP 版，把这句话复制给能在本机执行命令的 AI 助手。
 
 ```text
 按 https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md 安装并打开橡果签，保留已有数据。
 ```
 
-**手动安装**　[下载 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip)，[核对校验值](INSTALL.md#安装橡果签)，完整解压后双击 **PromptAcorn.exe**。便携版未签名。记录提示词无需账号、开发环境或 API 密钥。
+两个版本均未签名，共用同一个本地资料库。[查看 EXE 校验与 ZIP 手动安装步骤](INSTALL.md#安装橡果签)。记录提示词无需账号、开发环境或 API 密钥。
 
 ## 下周开会，再用一次
 
@@ -40,7 +42,7 @@
 
 - 记录、编辑、搜索、历史版本和复制均可离线使用。应用不监听剪贴板。关闭主窗口后可继续使用快捷键，彻底退出请在系统托盘选择「退出」。
 - 提示词以可读取的 SQLite 数据保存在 `%APPDATA%\PromptAcorn`。模型设置使用 Electron 调用 Windows 的加密存储。请妥善保管系统账号和备份。
-- 「导入与导出」提供完整 JSON 备份和方便阅读的 Markdown，两者都不含 AI 设置。JSON 导入上限为 256 MiB，跳过相同条目，冲突条目分别保留。更大的资料库请退出程序后备份整个数据目录。升级时将新版解压到新目录。
+- 「导入与导出」提供完整 JSON 备份和方便阅读的 Markdown，两者都不含 AI 设置。JSON 导入上限为 256 MiB，跳过相同条目，冲突条目分别保留。更大的资料库请退出程序后备份整个数据目录。升级时先退出旧版，再打开新版 EXE 或将新版 ZIP 解压到新目录。
 - 当前验证平台为 Windows x64，暂不提供云同步。可在「设置」中切换中英文界面。
 
 [安装与升级](INSTALL.md#安装橡果签) · [验收记录](docs/verification.md) · [检索评测](docs/search.md) · [快捷记录评测](docs/hotkey.md) · [AI 盲评](docs/ai.md) · [从源码构建](docs/development.md) · [MIT 许可](LICENSE)

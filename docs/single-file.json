@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "sha256": "fd3d630166559c9b87929f6a65824e05dc4fd20d4dd4054a42852f34d766673d",
+  "zipSha256": "33eee56ab65f25163b9d3b085d41559d67f8b72db029e98c97c12a22d3fde41a",
+  "privateDesktop": true,
+  "onlyExe": true,
+  "noUserInput": true,
+  "unicodePaths": true,
+  "seededFromZip": true,
+  "appHeldDatabase": true,
+  "dataRetained": true,
+  "writesFrom": "packaged Library helper",
+  "first": {
+    "windowMs": 8344,
+    "windowClosed": true,
+    "forcedChildExit": true,
+    "launcherExit": 23,
+    "runtimeFolderRemoved": true,
+    "temporaryFilesRemaining": 0,
+    "zipFilesVerifiedSha256": 184,
+    "reopenFromTray": {
+      "sameWindow": true,
+      "windowMs": 10156,
+      "launcherExit": 0,
+      "runtimeFolderRemoved": true
+    }
+  },
+  "second": {
+    "windowMs": 11844,
+    "windowClosed": true,
+    "forcedChildExit": true,
+    "launcherExit": 23,
+    "runtimeFolderRemoved": true,
+    "temporaryFilesRemaining": 0
+  }
+}

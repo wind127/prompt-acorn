@@ -4,7 +4,9 @@
 
 For writers, developers and researchers who lose good prompts in old chats. Press **Ctrl + Alt + Space** from any app, jot down half a thought, and get back to work. Even after a rewrite, your first words still find the version you kept.
 
-**[Download for Windows x64](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip)**　·　[Install with one prompt](#install-with-one-prompt)　·　[15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)　·　[简体中文](README.zh-CN.md)
+**[Download Windows x64 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe)** · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [Install with one prompt](#install-with-one-prompt) · [15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [简体中文](README.zh-CN.md)
+
+Double-click the EXE (154 MiB) and give it a few seconds to open. It unpacks automatically in a temporary folder. No installation or administrator access required. [Verify the unsigned EXE](INSTALL.md#run-the-single-exe).
 
 <a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4">
   <picture>
@@ -17,13 +19,13 @@ For writers, developers and researchers who lose good prompts in old chats. Pres
 
 ## Install with one prompt
 
-Paste this into a local AI assistant that can run commands on your Windows PC.
+For a ZIP installation, paste this into a local AI assistant that can run commands on your Windows PC.
 
 ```text
 Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md and keep my data.
 ```
 
-**By hand** — [download the ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip), [verify it](INSTALL.md#manual-or-offline-install), extract the entire folder and open **PromptAcorn.exe**. The portable build is unsigned. No account, developer tools or API key required to start.
+Both builds are unsigned and share the same local library. [Check the EXE or install the ZIP manually](INSTALL.md). No account, developer tools or API key required to start.
 
 ## A second meeting, a week later
 
@@ -47,7 +49,7 @@ Open **Settings** and enter an OpenAI-compatible Chat Completions base URL, a mo
 
 - Capture, edit, search, version history and copy work offline. The app never watches the clipboard. Closing the main window keeps the shortcut active. Choose **Quit** in the tray to exit.
 - The app stores prompts as readable SQLite data in `%APPDATA%\PromptAcorn`. Windows protects saved model settings through Electron's secure storage. Keep your Windows account and backup files private.
-- Use **Import & export** for a complete JSON backup or a readable Markdown copy. Exports exclude AI settings. JSON imports accept up to 256 MiB, skip identical entries and keep conflicting content separately. For a larger library, quit the app and back up the data directory. Extract upgrades into a new folder.
+- Use **Import & export** for a complete JSON backup or a readable Markdown copy. Exports exclude AI settings. JSON imports accept up to 256 MiB, skip identical entries and keep conflicting content separately. For a larger library, quit the app and back up the data directory. To upgrade, quit the running copy and open the new EXE or extract the new ZIP into a fresh folder.
 - Windows x64 is the tested platform. There is no cloud sync. [Install and upgrade instructions](INSTALL.md) include offline installation.
 
 ## Evidence and source
