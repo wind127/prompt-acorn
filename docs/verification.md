@@ -15,13 +15,22 @@ Tested on 21 December 2026 on Windows 11 x64 build 22631, Ryzen 5 4600H, Node 22
 
 ## Single-file Windows EXE
 
-We downloaded the [public EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe) and verified all 161,655,201 bytes against the SHA-256 of the tested local build. The [single-file test](../scripts/verify-single.py) launched it with no arguments in a folder containing only that file. The folder name included Chinese characters and a space. Only Windows directories were on the launcher's PATH.
+The [smaller EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe) contains the same 184 files as the original ZIP. The [native launcher](../scripts/portable/launcher.c) decodes three Zstandard frames at a time. It uses a fresh temporary folder on each launch. There is no background service or persistent runtime cache.
 
-On a private Windows desktop the main window appeared in 8.3 seconds and took 11.8 seconds to open after a restart. The [recorded run](single-file.json) reports elapsed time to a visible window on one machine. It excludes download time and browser or Windows reputation prompts.
+| Measurement | [Original EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe) | New EXE | Reduction |
+| --- | ---: | ---: | ---: |
+| Download | 154.2 MiB | 122.5 MiB | 20.5% |
+| First open | 8.42 s | 5.00 s | 40.6% |
+| Restart | 6.63 s | 3.70 s | 44.1% |
+| Double-click while hidden | 5.95 s | 3.22 s | 45.9% |
 
-Each of the 184 extracted files matched the ZIP by SHA-256. A helper used the ZIP's library module to prepare a record and its history. We checked that the app held that database open, wrote another record through the EXE's bundled library module and verified both records after restarting.
+The [comparison script](../scripts/compare-single.py) ran three paired trials on this Windows 11 machine, varying the order. Each value is the median time from process creation to a visible window. The first open in each trial used a new copy, a fresh temporary directory and a test library seeded from the ZIP. Restart reused that library after interrupting the app. The third timing is how long it took a second launch to restore the same hidden window. We did not flush the OS cache, reboot, or include download time and Windows reputation prompts. [All timings and file hashes](single-file-comparison.json) · [Original public download check](single-file.json)
 
-Launching the EXE again while the app was hidden restored the same window. The second launcher exited normally. The test desktop had no Explorer tray, so the test stopped the main Electron process with exit code 23 to exercise interruption and cleanup. An early build left mapped files behind while the GPU process was still exiting. The launcher now waits 2.5 seconds after the app exits. Both launches left zero files in the isolated temporary directories. The test did not click **Quit** or simulate a machine losing power.
+The [single-file test](../scripts/verify-single.py) launched each EXE without arguments in a folder containing only that file. Its name included Chinese characters and a space. Only Windows directories were on the launcher’s PATH. Each extracted file matched the ZIP by SHA-256. The app held the seeded database open. A helper used the bundled library module to add another record. Both records and the original revision history survived the restart.
+
+The second launcher exited normally. The private desktop had no Explorer tray, so the test stopped the main Electron process with exit code 23. The launcher retries cleanup while the last GPU process releases its files. No runtime files remained in the trial folders. This test did not click **Quit** or simulate a power failure.
+
+We downloaded all 128,487,936 bytes from the public link and matched the SHA-256 to the tested build and the published checksum. The [public EXE retest](single-file-fast.json) passed independently of the comparison. The first window opened in 4.91 seconds and the restarted app appeared in 3.27 seconds.
 
 ## Public download and reinstall
 
@@ -41,4 +50,4 @@ The shortcut tests used the registered callback and a separate window in the sam
 
 The installation check used a clean directory and a clean profile on an existing Windows installation. It confirmed the window, wrote synthetic data through the packaged library, closed the window and terminated only the isolated test job before reinstalling. The first release has no previous public version to upgrade from. The two install prompts refer to the same installer. No independent third-party assistant was tested.
 
-Both builds are unsigned. Check the [EXE checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe.sha256) or the [ZIP manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/SHA256SUMS.txt) before use. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.
+All Windows builds are unsigned. Check the [EXE checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe.sha256) or the [ZIP manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/SHA256SUMS.txt) before use. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.

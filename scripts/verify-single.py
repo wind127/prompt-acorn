@@ -209,11 +209,15 @@ def reopen(job, desktop, window, temp):
         require(extraction_dirs, 'Could not observe the second extraction directory.')
         deadline = time.monotonic() + 10
         while time.monotonic() < deadline:
-            if user.IsWindowVisible(window) and not any(p.exists() for p in extraction_dirs):
-                break
-            time.sleep(0.1)
+            if user.IsWindowVisible(window):
+                if visible_ms is None:
+                    visible_ms = round((time.monotonic() - start) * 1000)
+                if not any(p.exists() for p in extraction_dirs):
+                    break
+            time.sleep(0.05)
         current = visible_main(desktop)
         require(current and current.value == window.value, 'Did not reopen the same PromptAcorn window.')
+        require(visible_ms is not None, 'Could not time window reactivation.')
         require(not any(p.exists() for p in extraction_dirs), 'Second launcher left its runtime behind.')
         print('Second launcher exited normally and removed its runtime.', flush=True)
         return dict(sameWindow=True, windowMs=visible_ms, launcherExit=code.value, runtimeFolderRemoved=True)
@@ -256,7 +260,7 @@ def verify(phase, desktop):
         records = fixture(app.parent / 'resources/app/dist/library.js', phase)
         require_only_exe()
         # WM_CLOSE hides to tray. This desktop has no Explorer notification
-        # area. End only the checked Electron child and observe the NSIS parent.
+        # area. End only the checked Electron child and observe the launcher.
         hide(window)
         if phase == 'first':
             duplicate = reopen(job, desktop, window, temp)
@@ -296,7 +300,7 @@ root = Path(__file__).resolve().parents[1]
 version = json.loads((root / 'package.json').read_text(encoding='utf-8'))['version']
 base = root / 'release' / ('PromptAcorn-v' + version + '-win-x64')
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('exe', type=Path, nargs='?', default=Path(str(base) + '.exe'))
+parser.add_argument('exe', type=Path, nargs='?', default=Path(str(base) + '-fast.exe'))
 parser.add_argument('--zip', type=Path, default=Path(str(base) + '.zip'),
                     help='release ZIP used for the existing database and per-file SHA-256 comparisons')
 args = parser.parse_args()

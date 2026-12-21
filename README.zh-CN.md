@@ -4,9 +4,9 @@
 
 写文章、写代码、做研究时，好用的提示词常常散落在旧对话里。按 **Ctrl + Alt + Space**，先记下半句话，继续手头的事。哪怕后来换了标题、改了措辞，搜最初的原话，依然能找到你选定的版本。
 
-**[下载 Windows x64 单文件 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe)** · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [一句话安装](#一句话安装) · [15 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [English](README.md)
+**[下载 Windows x64 单文件 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe)** · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [一句话安装](#一句话安装) · [15 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [English](README.md)
 
-下载单文件 EXE（154 MiB），双击后稍等几秒即可打开。程序会自动解压到临时目录，无需手动解压、安装或管理员权限。文件未签名，可先[核对校验值](INSTALL.md#直接运行单文件-exe)。
+下载单文件 EXE（122.5 MiB），双击后稍等几秒即可打开。程序会自动解压到临时目录，无需手动解压、安装或管理员权限。文件未签名，可先[核对校验值](INSTALL.md#直接运行单文件-exe)。
 
 [![在橡果签中搜索「别猜」，从原话找到会后行动清单，在下方填入新一周的会议记录。](docs/media/chinese.png)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)
 

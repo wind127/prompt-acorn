@@ -36,17 +36,23 @@ The packer builds a new directory inside `release/`, embeds the app icon and ver
 
 ## Build the single-file EXE
 
-Start with the ZIP and `SHA256SUMS.txt` from `npm run pack:win`. Use the Unicode compiler from [NSIS 3.13](https://nsis.sourceforge.io/Download). For the [3.13 ZIP](https://downloads.sourceforge.net/project/nsis/NSIS%203/3.13/nsis-3.13.zip), the SHA-256 we used was `ba63dffc4410ee89193e1cb5a41989991bd77c61068da17e3156d136b7b0b3d8`. Extract it under `work/compiler/` or use `makensis.exe` on your PATH and skip the first line.
+Start with the Windows x64 ZIP and its `SHA256SUMS.txt` from `npm run pack:win`. The following tools are for developers. Users only need the [single EXE](../INSTALL.md#run-the-single-exe).
+
+1. Extract [w64devkit x64 2.12.1](https://github.com/skeeto/w64devkit/releases/tag/v2.12.1) under `work/compiler/`. The SHA-256 of `w64devkit-x64-2.12.1.7z.exe` is `4b83a2d99084cd47a63d7845cfcf6cb21423a2b941ef59f7b17d152d82e3333a`.
+2. Save the [Zstandard 1.5.7 source archive](https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz) as `work/zstd-1.5.7.tar.gz`. The [build script](../scripts/portable/build.cjs) verifies its SHA-256 and extracts the library and license with Windows `tar.exe`.
+3. From the project root, run the following commands in PowerShell.
 
 ```powershell
-$env:MAKENSIS = (Resolve-Path work/compiler/nsis-3.13/Bin/makensis.exe).Path
+$env:Path = (Resolve-Path work/compiler/w64devkit/bin).Path + ';' + $env:Path
 npm run pack:single
 python scripts/verify-single.py
 ```
 
-The [packer](../scripts/pack-single.cjs) checks the ZIP against its manifest and the app metadata against the project version. It writes the EXE and a separate `.exe.sha256` file to `release/`. Move any previous EXE and checksum out of that directory before rebuilding the same version. Only the EXE is needed to run the app.
+The [packer](../scripts/pack-single.cjs) checks the ZIP against its manifest and the app metadata against the project version. It creates `*-fast.exe` and `*-fast.exe.sha256` under `release/`. Move any previous build of the same filename and its checksum out of that directory before rebuilding.
 
-The [launcher](../scripts/portable.nsi) expands its bundled files into a fresh [NSIS temporary directory](https://nsis.sourceforge.io/Docs/Chapter4.html#varpluginsdir) and waits for the app. Closing the window hides it in the tray. Choose **Quit** to exit and let the launcher remove the temporary files. The library stays in `%APPDATA%\PromptAcorn` across launches. Both Windows packages are unsigned.
+The [payload builder](../scripts/portable/payload.cjs) groups the original ZIP files into 16 MiB Zstandard frames with checksums. The [native launcher](../scripts/portable/launcher.c) decodes up to three frames concurrently, writes the application to a fresh temporary directory, then opens it as the current user. It keeps no persistent runtime cache. Choose **Quit** in the tray to let it remove the temporary files. The library stays in `%APPDATA%\PromptAcorn`. The Windows builds are unsigned. The launcher includes the [Zstandard](third-party/zstd-LICENSE.txt) and [MinGW-w64](third-party/MinGW-w64-runtime.txt) notices in its resources.
+
+For a [startup comparison](verification.md#single-file-windows-exe), put the original `*-win-x64.exe`, new `*-win-x64-fast.exe` and matching ZIP in `release/`. Run `python scripts/compare-single.py`. It runs three paired trials on a private desktop and writes JSON under `work/`. To rebuild the original launcher, put the Unicode compiler from [NSIS 3.13](https://nsis.sourceforge.io/Download) on PATH and use `npm run pack:single -- --legacy`.
 
 ## Project map
 

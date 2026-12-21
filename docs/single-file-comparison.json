@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "order": [
+    "original",
+    "fast",
+    "fast",
+    "original",
+    "original",
+    "fast"
+  ],
+  "builds": {
+    "original": {
+      "file": "PromptAcorn-v1.0.0-win-x64.exe",
+      "bytes": 161655201,
+      "runs": [
+        {
+          "firstMs": 8188,
+          "restartMs": 7594,
+          "reopenMs": 5890
+        },
+        {
+          "firstMs": 8422,
+          "restartMs": 6610,
+          "reopenMs": 5969
+        },
+        {
+          "firstMs": 8609,
+          "restartMs": 6625,
+          "reopenMs": 5953
+        }
+      ],
+      "sha256": "fd3d630166559c9b87929f6a65824e05dc4fd20d4dd4054a42852f34d766673d",
+      "medians": {
+        "firstMs": 8422,
+        "restartMs": 6625,
+        "reopenMs": 5953
+      }
+    },
+    "fast": {
+      "file": "PromptAcorn-v1.0.0-win-x64-fast.exe",
+      "bytes": 128487936,
+      "runs": [
+        {
+          "firstMs": 4922,
+          "restartMs": 3703,
+          "reopenMs": 3219
+        },
+        {
+          "firstMs": 5000,
+          "restartMs": 4031,
+          "reopenMs": 3594
+        },
+        {
+          "firstMs": 6297,
+          "restartMs": 3266,
+          "reopenMs": 2562
+        }
+      ],
+      "sha256": "1bff6e9f2744185222c6fff6e5fc2c17d7d1593994a31cd310a735409bb7f405",
+      "medians": {
+        "firstMs": 5000,
+        "restartMs": 3703,
+        "reopenMs": 3219
+      }
+    }
+  },
+  "zipSha256": "33eee56ab65f25163b9d3b085d41559d67f8b72db029e98c97c12a22d3fde41a",
+  "files": 184
+}

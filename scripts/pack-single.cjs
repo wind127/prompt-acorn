@@ -17,7 +17,8 @@ async function pack() {
   const dir = path.join(root, 'release')
   const base = productName + '-v' + version + '-win-x64'
   const zip = path.join(dir, base + '.zip')
-  const name = base + '.exe'
+  const legacy = process.argv.includes('--legacy')
+  const name = base + (legacy ? '.exe' : '-fast.exe')
   const output = path.join(dir, name)
   const checksum = output + '.sha256'
   if (fs.existsSync(output) || fs.existsSync(checksum))
@@ -41,20 +42,26 @@ async function pack() {
   fs.accessSync(path.join(payload, productName + '.exe'))
   fs.accessSync(path.join(app, main))
   fs.writeFileSync(icon, await pngToIco(path.join(root, 'assets', 'icon.png')))
-  execFileSync(
-    process.env.MAKENSIS || 'makensis.exe',
-    [
-      '/V3',
-      '/INPUTCHARSET',
-      'UTF8',
-      '/DVERSION=' + version,
-      '/DOUTPUT=' + exe,
-      '/DICON=' + icon,
-      '/DPAYLOAD=' + payload,
-      path.join(__dirname, 'portable.nsi'),
-    ],
-    { windowsHide: true, stdio: 'inherit' }
-  )
+  if (!legacy) {
+    const { prepareCompiler, compile } = require('./portable/build.cjs')
+    prepareCompiler(stage)
+    require('./portable/payload.cjs').writePayload(payload, stage)
+    compile(stage, exe)
+  } else
+    execFileSync(
+      process.env.MAKENSIS || 'makensis.exe',
+      [
+        '/V3',
+        '/INPUTCHARSET',
+        'UTF8',
+        '/DVERSION=' + version,
+        '/DOUTPUT=' + exe,
+        '/DICON=' + icon,
+        '/DPAYLOAD=' + payload,
+        path.join(__dirname, 'portable.nsi'),
+      ],
+      { windowsHide: true, stdio: 'inherit' }
+    )
   const hash = sha256(exe)
   fs.copyFileSync(exe, output, fs.constants.COPYFILE_EXCL)
   fs.writeFileSync(checksum, hash + '  ' + name + '\n', { flag: 'wx' })
