@@ -13,6 +13,14 @@ Tested on 21 December 2026 on Windows 11 x64 build 22631, Ryzen 5 4600H, Node 22
 
 [Machine-readable checks](checks.json) · [Search fixture and earlier run](search.md) · [Shortcut samples and timing boundary](hotkey.md) · [AI results, failures and frozen prompts](ai.md) · [Reproduction instructions](development.md)
 
+## Public download and reinstall
+
+We tested the published ZIP again through the [installer on main](../scripts/install.ps1). A single slow download was on track to exceed the timeout. The updated installer fetches up to six 4 MiB parts at once and retries a failed part. The [network test](../tests/download.test.ts) uses a local server to send parts out of order and fail one request on purpose.
+
+The [public download check](online-install.json) used PowerShell 7 and the GitHub latest-release endpoint. The installer verified all 159,843,277 bytes against the published SHA-256, opened the app in a fresh profile, then reopened it with the same data after a second install. The original, revision history and group survived. We stopped the slower single-connection test once this check passed. The installer update is on main. The v1.0.0 application and release ZIP are unchanged.
+
+To run that check in an isolated desktop, use `python scripts/verify-install.py --online --shell pwsh.exe` after installing the [development prerequisites](development.md). This downloads and runs the current public release. The verification suite also passed 35 automated tests, including the added retry test.
+
 ## What the checks cover
 
 The desktop run selected a phrase to preserve, generated an editable suggestion, inspected the changes, ran both versions on the same input and chose a revision. It found the new version with a phrase missing from the rewritten text, filled a new sample and checked the copied string. A rollback, JSON and Markdown export, reimport, language change and relaunch followed. The test checked that an example key appeared in neither the saved preferences nor the exports as plain text.

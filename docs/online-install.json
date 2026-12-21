@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "version": "v1.0.0",
+  "sha256": "33EEE56AB65F25163B9D3B085D41559D67F8B72DB029E98C97C12A22D3FDE41A",
+  "online": true,
+  "shell": "pwsh.exe",
+  "freshWindow": true,
+  "reinstallWindow": true,
+  "windowClose": true,
+  "isolatedDesktop": true,
+  "profileRetained": true,
+  "recordSource": "packaged library",
+  "shutdown": "test job terminated after closing the window"
+}

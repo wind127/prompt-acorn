@@ -25,7 +25,7 @@ Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/
 
 Download `PromptAcorn-v1.0.0-win-x64.zip` and `SHA256SUMS.txt` from the [same release](https://github.com/wind127/prompt-acorn/releases/latest). Use the actual version in the commands below.
 
-For slow or interrupted connections, download both files in your browser. From a reviewed checkout you can use the downloaded files directly. The manifest must be next to the ZIP unless you specify `-Checksums`. Set `-InstallDir` to choose a parent folder or add `-NoLaunch` to install without starting the app.
+The installer requests large ZIPs in 4 MiB ranges, retries interrupted parts and falls back to a single download if ranges are unavailable. It checks the complete ZIP before extraction. You can also download both files in your browser and use the local copy. The manifest must be next to the ZIP unless you specify `-Checksums`. Set `-InstallDir` to choose a parent folder or add `-NoLaunch` to install without starting the app.
 
 ```powershell
 .\scripts\install.ps1 -Archive "$HOME\Downloads\PromptAcorn-v1.0.0-win-x64.zip" -InstallDir "$HOME\Apps\PromptAcorn"
@@ -55,4 +55,4 @@ Match all 64 characters with the ZIP's line in `SHA256SUMS.txt`. Extract the ful
 
 **手动安装**　从[同一次发布](https://github.com/wind127/prompt-acorn/releases/latest)下载 Windows x64 ZIP 和 `SHA256SUMS.txt`。运行上面的 `Get-FileHash` 命令，将文件名换为实际版本。核对对应行的全部 64 位哈希，若不一致立即停止。将整个 ZIP 解压到新文件夹，双击 `PromptAcorn.exe`，确认资料库窗口打开。若 Windows 阻止运行，请保留安全设置。校验值可检查文件完整性，无法证明发布者身份。
 
-**离线安装**　若网速较慢或下载中断，可用浏览器下载两个文件并放在同一目录，再使用上方带 `-Archive` 的命令。`-InstallDir` 指定安装父目录，`-NoLaunch` 表示仅安装。
+**慢速网络与离线安装**　脚本会把大文件分成 4 MiB 的片段下载，失败的片段会重试。服务器不支持分段时自动改用单连接，完整校验通过后才会解压。也可以用浏览器下载两个文件并放在同一目录，再使用上方带 `-Archive` 的命令。`-InstallDir` 指定安装父目录，`-NoLaunch` 表示仅安装。

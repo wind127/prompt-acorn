@@ -50,6 +50,61 @@ function Confirm-AcornInstallation([IO.Compression.ZipArchive] $Zip, [string] $D
     if ($files -ne 0) { throw $conflict }
 }
 
+function Receive-AcornPackage {
+    param([uri] $Uri, [long] $Bytes, [string] $OutputPath)
+    # Bounded parallelism keeps a slow connection from forcing a restart of the entire ZIP.
+    # Fail closed on an unexpected response. The caller can still try a single GET.
+    Add-Type -AssemblyName System.Net.Http
+    $chunk = 4MB
+    $client = [Net.Http.HttpClient]::new()
+    $client.Timeout = [TimeSpan]::FromMinutes(3)
+    $client.MaxResponseContentBufferSize = $chunk
+    $client.DefaultRequestHeaders.UserAgent.ParseAdd('PromptAcorn-Installer/1.0')
+    $pending = [Collections.Generic.Queue[object]]::new()
+    $next = 0L
+    $written = 0L
+    $output = [IO.File]::Open($OutputPath, 'CreateNew', 'Write', 'None')
+    try {
+        while ($written -lt $Bytes) {
+            while ($pending.Count -lt 6 -and $next -lt $Bytes) {
+                $last = [Math]::Min([long]($next + $chunk - 1), [long]($Bytes - 1))
+                $request = [Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Get, $Uri)
+                $request.Headers.Range = [Net.Http.Headers.RangeHeaderValue]::new($next, $last)
+                $pending.Enqueue(@{ From=$next; To=$last; Request=$request; Task=$client.SendAsync($request) })
+                $next = $last + 1
+            }
+            $part = $pending.Dequeue()
+            for ($attempt = 1; $attempt -le 3; $attempt++) {
+                $response = $null
+                try {
+                    $response = $part.Task.GetAwaiter().GetResult()
+                    $range = $response.Content.Headers.ContentRange
+                    if ([int]$response.StatusCode -ne 206 -or $range.From -ne $written -or
+                        $range.To -ne $part.To -or $range.Length -ne $Bytes) { throw 'Unexpected byte range.' }
+                    $data = $response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+                    if ($data.Length -ne $part.To - $written + 1) { throw 'Incomplete response.' }
+                    break
+                } catch {
+                    if ($attempt -eq 3 -or ($response -and [int]$response.StatusCode -eq 200)) { throw }
+                    Start-Sleep -Seconds $attempt
+                } finally {
+                    if ($response) { $response.Dispose() }
+                    $part.Request.Dispose()
+                }
+                $part.Request = [Net.Http.HttpRequestMessage]::new([Net.Http.HttpMethod]::Get, $Uri)
+                $part.Request.Headers.Range = [Net.Http.Headers.RangeHeaderValue]::new($part.From, $part.To)
+                $part.Task = $client.SendAsync($part.Request)
+            }
+            $output.Write($data, 0, $data.Length)
+            $written += $data.Length
+        }
+    } finally {
+        $output.Dispose()
+        $client.Dispose()
+        foreach ($part in $pending) { $part.Request.Dispose() }
+    }
+}
+
 $root = Get-AcornLocalPath $InstallDir
 if (!$Archive) {
     if ($Checksums) { throw '-Checksums requires -Archive.' }
@@ -64,6 +119,17 @@ if (!$Archive) {
     [void][IO.Directory]::CreateDirectory($cache)
     foreach ($asset in @('SHA256SUMS.txt', $name)) {
         if ($release.assets.name -cnotcontains $asset) { throw "Missing release file $asset" }
+        $info = $release.assets | Where-Object { $_.name -ceq $asset }
+        if ($asset -ceq $name -and $info.size -gt 8MB) {
+            try {
+                $partPath = Join-Path $cache "$name.partial"
+                Receive-AcornPackage "$base/$asset" $info.size $partPath
+                [IO.File]::Move($partPath, (Join-Path $cache $asset))
+                continue
+            } catch {
+                Write-Verbose 'Parallel download unavailable. Retrying with a single connection.'
+            }
+        }
         try {
             Invoke-WebRequest -Uri "$base/$asset" -OutFile (Join-Path $cache $asset) -UseBasicParsing -TimeoutSec 1800
         } catch {
