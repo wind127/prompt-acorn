@@ -1,0 +1,46 @@
+# <img src="assets/icon.png" width="40" alt=""> 橡果签 · PromptAcorn
+
+**你还记得「别猜负责人」这句话。那条提示词存哪儿了？**
+
+写文章、写代码、做研究时，好用的提示词常常散落在旧对话里。按 **Ctrl + Alt + Space**，先记下半句话，继续手头的事。哪怕后来换了标题、改了措辞，搜最初的原话，依然能找到你选定的版本。
+
+**[下载 Windows x64 便携版](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip)**　·　[一句话安装](#一句话安装)　·　[15 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)　·　[English](README.md)
+
+[![在橡果签中搜索「别猜」，从原话找到会后行动清单，在下方填入新一周的会议记录。](docs/media/chinese.png)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)
+
+*点击图片观看桌面应用实录。演示使用虚构会议记录、脚本输入和模拟模型回复。[查看真实模型评测](docs/ai.md)*
+
+## 一句话安装
+
+把这句话复制给能在本机执行命令的 AI 助手。
+
+```text
+按 https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md 安装并打开橡果签，保留已有数据。
+```
+
+**手动安装**　[下载 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip)，[核对校验值](INSTALL.md#安装橡果签)，完整解压后双击 **PromptAcorn.exe**。便携版未签名。记录提示词无需账号、开发环境或 API 密钥。
+
+## 下周开会，再用一次
+
+1. **先记下来。** 橡果签运行时，按 `Ctrl + Alt + Space`，写下「把会议记录变成待办，别猜负责人」。按 `Ctrl + Enter` 存入收件箱，不用想标题、选分组。
+2. **有空再打磨。** 点「优化」，在左侧选中并锁定「别猜负责人」。可以自己改，也可以让 AI 把会议记录变成 `{{会议记录}}`。用同一段材料试跑两版，看看有没有把提建议的人误当成负责人，再决定用哪版。
+3. **换份材料就能复用。** 下周按 `Ctrl + K` 搜索「别猜」，或搜索新版已经删掉的「变成待办」。填入本次记录，点「复制提示词」。新材料只用于本次复制，模板保留原样。
+
+[![从随手记到下周再次复用的完整过程](docs/media/demo.gif)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)
+
+点铅笔修改标题、分组和标签。输入新组名就能创建分组，清空则回到收件箱。常用的条目可以加星。点时钟图标查看历史，恢复旧版时也会保留刚才的版本。
+
+## 需要 AI 时再连接
+
+在「设置」填入兼容 OpenAI Chat Completions 的接口地址、模型名和所需密钥。已有本地服务时可填 `http://localhost:11434/v1` 和本机已安装的模型名。远程服务须使用 HTTPS。
+
+「生成建议」会发送当前正文、锁定的原话和优化目标。「试跑两版」会分两次发送填入样例的提示词，发送前可展开预览。服务商可能收费。AI 改写仍是实验功能，采用前请核对人名、数字和例外条件。
+
+## 资料存在哪里
+
+- 记录、编辑、搜索、历史版本和复制均可离线使用。应用不监听剪贴板。关闭主窗口后可继续使用快捷键，彻底退出请在系统托盘选择「退出」。
+- 提示词以可读取的 SQLite 数据保存在 `%APPDATA%\PromptAcorn`。模型设置使用 Electron 调用 Windows 的加密存储。请妥善保管系统账号和备份。
+- 「导入与导出」提供完整 JSON 备份和方便阅读的 Markdown，两者都不含 AI 设置。JSON 导入上限为 256 MiB，跳过相同条目，冲突条目分别保留。更大的资料库请退出程序后备份整个数据目录。升级时将新版解压到新目录。
+- 当前验证平台为 Windows x64，暂不提供云同步。可在「设置」中切换中英文界面。
+
+[安装与升级](INSTALL.md#安装橡果签) · [验收记录](docs/verification.md) · [检索评测](docs/search.md) · [快捷记录评测](docs/hotkey.md) · [AI 盲评](docs/ai.md) · [从源码构建](docs/development.md) · [MIT 许可](LICENSE)

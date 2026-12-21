@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-21",
+  "platform": "win32 x64 10.0.22631",
+  "cpu": "AMD Ryzen 5 4600H with Radeon Graphics",
+  "node": "v22.17.1",
+  "sqlite": "3.50.0",
+  "prompts": 10000,
+  "previousVersions": 3298,
+  "queries": 100,
+  "titleAndBody": {
+    "ms": {
+      "p50": 24.03,
+      "p95": 35.04,
+      "max": 45.39
+    },
+    "mostRecentFirst": {
+      "top1": 7,
+      "top3": 21,
+      "unrelatedInFirstThree": 198,
+      "notFound": 60,
+      "byField": {
+        "title": {
+          "cases": 20,
+          "top3": 11,
+          "notFound": 0
+        },
+        "body": {
+          "cases": 20,
+          "top3": 10,
+          "notFound": 0
+        },
+        "original": {
+          "cases": 20,
+          "top3": 0,
+          "notFound": 20
+        },
+        "history": {
+          "cases": 20,
+          "top3": 0,
+          "notFound": 20
+        },
+        "metadata": {
+          "cases": 20,
+          "top3": 0,
+          "notFound": 20
+        }
+      }
+    },
+    "ranked": {
+      "top1": 40,
+      "top3": 40,
+      "unrelatedInFirstThree": 179,
+      "notFound": 60,
+      "byField": {
+        "title": {
+          "cases": 20,
+          "top3": 20,
+          "notFound": 0
+        },
+        "body": {
+          "cases": 20,
+          "top3": 20,
+          "notFound": 0
+        },
+        "original": {
+          "cases": 20,
+          "top3": 0,
+          "notFound": 20
+        },
+        "history": {
+          "cases": 20,
+          "top3": 0,
+          "notFound": 20
+        },
+        "metadata": {
+          "cases": 20,
+          "top3": 0,
+          "notFound": 20
+        }
+      }
+    }
+  },
+  "fullLibrary": {
+    "ms": {
+      "p50": 26.84,
+      "p95": 38.71,
+      "max": 79.8
+    },
+    "mostRecentFirst": {
+      "top1": 17,
+      "top3": 51,
+      "unrelatedInFirstThree": 198,
+      "notFound": 0,
+      "byField": {
+        "title": {
+          "cases": 20,
+          "top3": 11,
+          "notFound": 0
+        },
+        "body": {
+          "cases": 20,
+          "top3": 10,
+          "notFound": 0
+        },
+        "original": {
+          "cases": 20,
+          "top3": 9,
+          "notFound": 0
+        },
+        "history": {
+          "cases": 20,
+          "top3": 11,
+          "notFound": 0
+        },
+        "metadata": {
+          "cases": 20,
+          "top3": 10,
+          "notFound": 0
+        }
+      }
+    },
+    "ranked": {
+      "top1": 100,
+      "top3": 100,
+      "unrelatedInFirstThree": 149,
+      "notFound": 0,
+      "byField": {
+        "title": {
+          "cases": 20,
+          "top3": 20,
+          "notFound": 0
+        },
+        "body": {
+          "cases": 20,
+          "top3": 20,
+          "notFound": 0
+        },
+        "original": {
+          "cases": 20,
+          "top3": 20,
+          "notFound": 0
+        },
+        "history": {
+          "cases": 20,
+          "top3": 20,
+          "notFound": 0
+        },
+        "metadata": {
+          "cases": 20,
+          "top3": 20,
+          "notFound": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# PromptAcorn 1.0 checks
+
+Tested on 21 December 2026 on Windows 11 x64 build 22631, Ryzen 5 4600H, Node 22.17.1 and Electron 45.8.2. The library and keyboard timing targets passed. **The AI quality target was missed.** Review a suggestion and its test output before using it. Generating an edit never replaces the original by itself.
+
+| Check | Acceptance target | Observed on the release candidate |
+| --- | --- | --- |
+| Search | At least 95 of 100 targets in the top three, p95 ≤150 ms | 100 of 100, p95 26.4 ms over 10,000 synthetic prompts and 3,298 revisions. Storage layer only |
+| Quick capture | p95 ≤300 ms to input, every prepared capture and return ≤5 s | 100 of 100 saved. Input p95 37.80 ms. Slowest prepared round trip 109.86 ms |
+| AI editing | At least 12 wins and at most 2 losses in 20 unseen comparisons | The shipped editing policy produced 6 wins, 5 ties and 9 losses. All 20 locked phrases and variable sets survived |
+| Stored data | Original retained through edits, restore, interruption and reinstallation | SQLite and backup tests passed. Reinstalling the same ZIP retained a multi-version record |
+| Desktop | Save, edit, test, retrieve, copy, restore and restart | Passed with the unpacked Windows executable, a local HTTP fixture, a temporary library and a clipboard substitute |
+| Installation | Clean profile and second installation, visible responsive window | Passed on a separate Windows desktop with Windows PowerShell 5.1. Simulated release and upgrade tests also ran on PowerShell 7 |
+
+[Machine-readable checks](checks.json) · [Search fixture and earlier run](search.md) · [Shortcut samples and timing boundary](hotkey.md) · [AI results, failures and frozen prompts](ai.md) · [Reproduction instructions](development.md)
+
+## What the checks cover
+
+The desktop run selected a phrase to preserve, generated an editable suggestion, inspected the changes, ran both versions on the same input and chose a revision. It found the new version with a phrase missing from the rewritten text, filled a new sample and checked the copied string. A rollback, JSON and Markdown export, reimport, language change and relaunch followed. The test checked that an example key appeared in neither the saved preferences nor the exports as plain text.
+
+The synthetic desktop HTTP server and the real model experiments answer different questions. The server exercised message handling and user actions. The independent model runs tested the editing instructions. The fourth editing strategy regressed on the development tasks and also missed its target on a second unseen set. We reverted it. Both strategies and their results remain public.
+
+The shortcut tests used the registered callback and a separate window in the same process. They included shortcut conflicts, a simulated IME composition event and Escape. They did not measure physical keystrokes, actual typing speed or switching back to a separate application on the user's active desktop. Windows can decline a foreground change.
+
+The installation check used a clean directory and a clean profile on an existing Windows installation. It confirmed the window, wrote synthetic data through the packaged library, closed the window and terminated only the isolated test job before reinstalling. The first release has no previous public version to upgrade from. The two install prompts refer to the same installer. No independent third-party assistant was tested.
+
+The ZIP is unsigned. Check the [release manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/SHA256SUMS.txt) before extracting it. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.

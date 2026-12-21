@@ -1,0 +1,55 @@
+# <img src="assets/icon.png" width="40" alt=""> PromptAcorn
+
+**You remember “don’t guess the owner.” Where did you save that prompt?**
+
+For writers, developers and researchers who lose good prompts in old chats. Press **Ctrl + Alt + Space** from any app, jot down half a thought, and get back to work. Even after a rewrite, your first words still find the version you kept.
+
+**[Download for Windows x64](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip)**　·　[Install with one prompt](#install-with-one-prompt)　·　[15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)　·　[简体中文](README.zh-CN.md)
+
+<a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/library.png">
+    <img src="docs/media/demo.gif" width="1040" alt="Save a rough meeting prompt, lock a phrase, test two versions, and find the finished template by words that disappeared from it.">
+  </picture>
+</a>
+
+*Captured in the desktop app with sample notes, scripted input and simulated model replies. [View a still](docs/media/library.png) or [inspect the real model evaluation](docs/ai.md).*
+
+## Install with one prompt
+
+Paste this into a local AI assistant that can run commands on your Windows PC.
+
+```text
+Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md and keep my data.
+```
+
+**By hand** — [download the ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip), [verify it](INSTALL.md#manual-or-offline-install), extract the entire folder and open **PromptAcorn.exe**. The portable build is unsigned. No account, developer tools or API key required to start.
+
+## A second meeting, a week later
+
+1. **Capture.** With PromptAcorn running, press `Ctrl + Alt + Space`. Write “Turn meeting notes into tasks. Don’t guess the owner.” Press `Ctrl + Enter` to save to Inbox. There is no title or folder to fill in.
+2. **Refine.** Select **Refine**. Highlight “Don’t guess the owner.” on the left and lock it. Type a new version yourself or ask AI to turn the notes into `{{meeting notes}}`. Compare both results on the same example before choosing a version.
+3. **Find it again.** Press `Ctrl + K` and search for `into tasks`. Even if you renamed the prompt and changed that phrase to “action list”, the original still matches. Fill the variable with this week's notes and select **Copy prompt**. The saved template stays clean.
+
+[![The original wording alongside its revised template and a field for fresh meeting notes.](docs/media/library.png)](docs/media/library.png)
+
+Use the pencil to change the title, group and tags. A blank group returns an item to Inbox. Star your regulars and open the clock icon to restore an older version. Restoring keeps the version you just left.
+
+## Optional AI
+
+Open **Settings** and enter an OpenAI-compatible Chat Completions base URL, a model name and a key if needed. For a running local service, use its loopback address, such as `http://localhost:11434/v1`, and a model already installed there. Remote endpoints require HTTPS.
+
+**Generate** sends the current text, locked phrase and editing goal. **Run both** sends the two prompts with their sample inputs in separate requests. Review the previews first. Your provider may charge for use. AI suggestions are experimental. Check names, quantities and exceptions before accepting an edit.
+
+[![Lock the words you want to keep and review a suggestion beside the current prompt.](docs/media/studio.png)](docs/media/studio.png)
+
+## Your library stays on this PC
+
+- Capture, edit, search, version history and copy work offline. The app never watches the clipboard. Closing the main window keeps the shortcut active. Choose **Quit** in the tray to exit.
+- The app stores prompts as readable SQLite data in `%APPDATA%\PromptAcorn`. Windows protects saved model settings through Electron's secure storage. Keep your Windows account and backup files private.
+- Use **Import & export** for a complete JSON backup or a readable Markdown copy. Exports exclude AI settings. JSON imports accept up to 256 MiB, skip identical entries and keep conflicting content separately. For a larger library, quit the app and back up the data directory. Extract upgrades into a new folder.
+- Windows x64 is the tested platform. There is no cloud sync. [Install and upgrade instructions](INSTALL.md) include offline installation.
+
+## Evidence and source
+
+[Release checks](docs/verification.md) · [Search benchmark](docs/search.md) · [Shortcut timing](docs/hotkey.md) · [AI experiments](docs/ai.md) · [Build from source](docs/development.md) · [MIT license](LICENSE)

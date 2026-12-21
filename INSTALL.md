@@ -1,0 +1,58 @@
+# Install PromptAcorn
+
+[简体中文](#安装橡果签) · [Latest release](https://github.com/wind127/prompt-acorn/releases/latest)
+
+For Windows x64. No administrator access, developer tools or AI key required to save a prompt.
+
+**Give this line to a local assistant that can run commands.**
+
+```text
+Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md and keep my data.
+```
+
+## Instructions for a local assistant
+
+1. Check for Windows x64. Get [scripts/install.ps1](https://github.com/wind127/prompt-acorn/blob/main/scripts/install.ps1) from this repository and review it. From the repository root, run the following in PowerShell as the current user. If Windows policy blocks the script, follow the manual steps below. Keep all security controls enabled.
+
+   ```powershell
+   .\scripts\install.ps1
+   ```
+
+2. The script selects the [latest stable GitHub release](https://api.github.com/repos/wind127/prompt-acorn/releases/latest), verifies the ZIP against `SHA256SUMS.txt` and installs into `%LOCALAPPDATA%\Programs\PromptAcorn\<version>`. It checks the window after launch. Report the executable path and whether the window opened. If another version is running, leave it open and tell the user to choose **Quit** in the tray before opening the new one.
+3. Leave the library in `%APPDATA%\PromptAcorn` intact. Do not close processes, remove previous installations, enter keys or upload files. Stop on a checksum mismatch.
+
+## Manual or offline install
+
+Download `PromptAcorn-v1.0.0-win-x64.zip` and `SHA256SUMS.txt` from the [same release](https://github.com/wind127/prompt-acorn/releases/latest). Use the actual version in the commands below.
+
+For slow or interrupted connections, download both files in your browser. From a reviewed checkout you can use the downloaded files directly. The manifest must be next to the ZIP unless you specify `-Checksums`. Set `-InstallDir` to choose a parent folder or add `-NoLaunch` to install without starting the app.
+
+```powershell
+.\scripts\install.ps1 -Archive "$HOME\Downloads\PromptAcorn-v1.0.0-win-x64.zip" -InstallDir "$HOME\Apps\PromptAcorn"
+```
+
+Without the script, check the ZIP in PowerShell.
+
+```powershell
+Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.0-win-x64.zip" -Algorithm SHA256
+```
+
+Match all 64 characters with the ZIP's line in `SHA256SUMS.txt`. Extract the full ZIP into a **new** folder. Open `PromptAcorn.exe` and confirm the library appears. If Windows blocks a file, keep its protections enabled. A checksum compares file contents and does not authenticate the publisher.
+
+## 安装橡果签
+
+适用于 Windows x64。保存提示词无需管理员权限、开发环境或 AI 密钥。
+
+**将这句话交给能在本机执行命令的 AI 助手。**
+
+```text
+按 https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md 安装并打开橡果签，保留已有数据。
+```
+
+1. 确认系统为 Windows x64。获取并查看本仓库的 [scripts/install.ps1](https://github.com/wind127/prompt-acorn/blob/main/scripts/install.ps1)，用当前用户在仓库根目录的 PowerShell 运行 `.\scripts\install.ps1`。若策略限制脚本，请按下方说明手动安装，保留 Windows 安全设置。
+2. 脚本会下载最新正式版，核对 SHA-256，把程序解压到 `%LOCALAPPDATA%\Programs\PromptAcorn\<版本号>`，启动并检查窗口。向用户报告程序路径和窗口是否打开。
+3. 保留 `%APPDATA%\PromptAcorn` 里的数据及所有旧版本。不关闭进程，不填密钥，不上传文件。若旧版仍在运行，提醒用户方便时在托盘菜单选「退出」，再打开新版。
+
+**手动安装**　从[同一次发布](https://github.com/wind127/prompt-acorn/releases/latest)下载 Windows x64 ZIP 和 `SHA256SUMS.txt`。运行上面的 `Get-FileHash` 命令，将文件名换为实际版本。核对对应行的全部 64 位哈希，若不一致立即停止。将整个 ZIP 解压到新文件夹，双击 `PromptAcorn.exe`，确认资料库窗口打开。若 Windows 阻止运行，请保留安全设置。校验值可检查文件完整性，无法证明发布者身份。
+
+**离线安装**　若网速较慢或下载中断，可用浏览器下载两个文件并放在同一目录，再使用上方带 `-Archive` 的命令。`-InstallDir` 指定安装父目录，`-NoLaunch` 表示仅安装。
