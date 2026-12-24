@@ -4,7 +4,9 @@
 
 For writers, developers and researchers who lose good prompts in old chats. Press **Ctrl + Alt + Space** from any app, jot down half a thought, and get back to work. Even after a rewrite, your first words still find the version you kept.
 
-**[Download Windows x64 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe)** · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [Install with one prompt](#install-with-one-prompt) · [15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [简体中文](README.zh-CN.md)
+**[Download Windows x64 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe)** · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [Install with one prompt](#install-with-one-prompt) · [15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
 Double-click the 122.5 MiB EXE to start. It unpacks automatically in a temporary folder. No installation or administrator access required. [Verify the unsigned EXE](INSTALL.md#run-the-single-exe).
 
