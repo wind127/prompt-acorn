@@ -12,10 +12,16 @@ export function useT() {
 export const message = (e: unknown) =>
   e instanceof Error ? e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') : String(e)
 export function keys(s: string) {
-  return s
-    .replace(/CommandOrControl|CmdOrCtrl|Control/g, 'Ctrl')
-    .split('+')
-    .map((k, i) => <kbd key={i}>{k}</kbd>)
+  return (
+    <span className="keys">
+      {s
+        .replace(/CommandOrControl|CmdOrCtrl|Control/g, 'Ctrl')
+        .split('+')
+        .map((k, i) => (
+          <kbd key={i}>{k}</kbd>
+        ))}
+    </span>
+  )
 }
 export function Mascot() {
   return <img className="squirrel" src={squirrel} alt="" draggable={false} />

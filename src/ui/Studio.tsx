@@ -1,6 +1,6 @@
 import { useRef, useState, useMemo } from 'react'
 import { diffWordsWithSpace } from 'diff'
-import { Sparkles, Columns2, LockKeyhole, Play, Check, Settings2, X, SquarePen } from 'lucide-react'
+import { Sparkles, Columns2, LockKeyhole, Play, Check, Settings2, X, SquarePen, FileDiff } from 'lucide-react'
 import type { Settings, Entry } from '../contract'
 import { api, useT, Modal, message } from './parts'
 import { tokens, fill } from './text'
@@ -104,30 +104,38 @@ export function Studio({
     <Modal title={t('Refine your prompt', '打磨提示词')} close={end} wide>
       <section className="form studio">
         <nav>
-          <button
-            className={mode === 'edit' ? 'active' : ''}
-            disabled={busy}
-            onClick={() => {
-              tab('edit')
-              fail('')
-            }}
-          >
-            <SquarePen />
-            {t('Edit & refine', '编辑优化')}
-          </button>
-          <button
-            className={mode === 'test' ? 'active' : ''}
-            disabled={!candidate.trim() || busy}
-            onClick={() => {
-              tab('test')
-              fail('')
-            }}
-          >
-            <Columns2 />
-            {t('Compare results', '效果对比')}
-          </button>
+          <div className="tabs">
+            <button
+              className={mode === 'edit' ? 'active' : ''}
+              disabled={busy}
+              onClick={() => {
+                tab('edit')
+                fail('')
+              }}
+            >
+              <SquarePen />
+              {t('Edit & refine', '编辑优化')}
+            </button>
+            <button
+              className={mode === 'test' ? 'active' : ''}
+              disabled={!candidate.trim() || busy}
+              onClick={() => {
+                tab('test')
+                fail('')
+              }}
+            >
+              <Columns2 />
+              {t('Compare results', '效果对比')}
+            </button>
+          </div>
           {mode === 'edit' && candidate && (
-            <button className={changes ? 'active' : ''} disabled={busy} onClick={() => toggle(!changes)}>
+            <button
+              className={'diff-toggle ' + (changes ? 'active' : '')}
+              aria-pressed={changes}
+              disabled={busy}
+              onClick={() => toggle(!changes)}
+            >
+              <FileDiff />
               {t('Changes', '查看改动')}
             </button>
           )}
@@ -138,13 +146,26 @@ export function Studio({
               <div className="differences">
                 {diff
                   ? diff.map((part, i) =>
-                      part.removed ? (
-                        <del key={i}>{part.value}</del>
-                      ) : part.added ? (
-                        <ins key={i}>{part.value}</ins>
-                      ) : (
-                        part.value
-                      )
+                      part.removed || part.added
+                        ? part.value
+                            .split(/(\n)/)
+                            .map((seg, j) =>
+                              !seg || /^\s+$/.test(seg) ? (
+                                seg
+                              ) : part.removed ? (
+                                <del key={`${i}-${j}`}>{seg}</del>
+                              ) : (
+                                <ins key={`${i}-${j}`}>{seg}</ins>
+                              )
+                            )
+                        : locked && part.value.includes(locked)
+                          ? part.value.split(locked).map((chunk, j, arr) => (
+                              <span key={`${i}-${j}`}>
+                                {chunk}
+                                {j < arr.length - 1 && <span className="diff-locked">{locked}</span>}
+                              </span>
+                            ))
+                          : part.value
                     )
                   : t('Long draft. See both versions below.', '内容较长，请查看下方两版原文。')}
               </div>
@@ -171,17 +192,28 @@ export function Studio({
                 />
               </label>
             </div>
-            {locked ? (
-              <button className="locked" onClick={() => lock('')} disabled={busy}>
-                <LockKeyhole />
-                <span>{locked}</span> <X />
-              </button>
-            ) : (
-              <button onMouseDown={(e) => e.preventDefault()} disabled={busy} onClick={keep}>
-                <LockKeyhole />
-                {t('Keep selected wording', '锁定选中的原话')}
-              </button>
-            )}
+            <div className="lock-row">
+              {locked ? (
+                <button className="locked" onClick={() => lock('')} disabled={busy}>
+                  <span className="lock-badge">
+                    <LockKeyhole />
+                    {t('Locked', '已锁定')}
+                  </span>
+                  <span className="lock-phrase">{locked}</span>
+                  <X className="lock-clear" />
+                </button>
+              ) : (
+                <button
+                  className="lock-action"
+                  onMouseDown={(e) => e.preventDefault()}
+                  disabled={busy}
+                  onClick={keep}
+                >
+                  <LockKeyhole />
+                  {t('Keep selected wording', '锁定选中的原话')}
+                </button>
+              )}
+            </div>
             <label>
               {t('What should change?', '希望如何改进？')}
               <input

@@ -418,7 +418,7 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
                     <Mark q={q} text={item.snippet || item.body} />
                   </p>
                   <div>
-                    <small>
+                    <small data-source={item.source}>
                       {item.source === 'original'
                         ? t('First thought', '来自原话')
                         : item.source === 'history'

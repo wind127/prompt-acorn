@@ -105,74 +105,77 @@ export function Detail({
         >
           <Pencil />
         </button>
+        <span className="bar-divider" aria-hidden="true" />
         <button className="icon delete" title={t('Delete', '删除')} onClick={() => open('delete')}>
           <Trash2 />
         </button>
       </header>
       <div className="page scroll">
-        <h1>
-          <Mark text={v.title} q={q} />
-        </h1>
-        <div className="meta">
-          {v.tags.map((tag) => (
-            <span className="tag" key={tag}>
-              {tag}
+        <div className="page-inner">
+          <h1>
+            <Mark text={v.title} q={q} />
+          </h1>
+          <div className="meta">
+            {v.tags.map((tag) => (
+              <span className="tag" key={tag}>
+                {tag}
+              </span>
+            ))}
+            <span>
+              {t('Version ', '版本 ')}
+              {v.versions.length + 1}
             </span>
-          ))}
-          <span>
-            {t('Version ', '版本 ')}
-            {v.versions.length + 1}
-          </span>
-          <span>
-            {new Date(v.updated).toLocaleDateString(t('en-US', 'zh-CN'), {
-              month: 'short',
-              day: 'numeric',
-              year: 'numeric',
-            })}
-          </span>
-        </div>
-        {v.original !== v.body && (
-          <section className="original">
-            <b>
-              <Sprout />
-              {t('First thought', '最初的想法')}
-            </b>
+            <span>
+              {new Date(v.updated).toLocaleDateString(t('en-US', 'zh-CN'), {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+              })}
+            </span>
+          </div>
+          {v.original !== v.body && (
+            <section className="original">
+              <b>
+                <Sprout />
+                {t('First thought', '最初的想法')}
+              </b>
+              <p>
+                <Mark text={v.original} q={q} />
+              </p>
+            </section>
+          )}
+          <section className="template">
+            <h3>{t('Prompt', '提示词')}</h3>
             <p>
-              <Mark text={v.original} q={q} />
+              {v.body
+                .split(/({{[^{}\r\n]+}})/g)
+                .map((part, i) => (i % 2 ? <code key={i}>{part}</code> : <Mark text={part} key={i} q={q} />))}
             </p>
           </section>
-        )}
-        <section className="template">
-          <h3>{t('Prompt', '提示词')}</h3>
-          <p>
-            {v.body
-              .split(/({{[^{}\r\n]+}})/g)
-              .map((part, i) => (i % 2 ? <code key={i}>{part}</code> : <Mark text={part} key={i} q={q} />))}
-          </p>
-        </section>
-        {!!names.length && (
-          <section className="inputs">
-            <h3>
-              <Braces />
-              {t('Fill in variables', '填写变量')}
-            </h3>
-            {names.map((k) => (
-              <label key={k}>
-                {k}
-                <textarea
-                  rows={3}
-                  data-testid="variable"
-                  value={Object.hasOwn(fields, k) ? fields[k] : ''}
-                  onChange={(e) => set({ ...fields, [k]: e.target.value })}
-                  placeholder={t('Paste or type here…', '在此粘贴或输入…')}
-                />
-              </label>
-            ))}
-            <small>
-              {t('Used for this copy only. Your template stays unchanged.', '只用于本次复制，不写入模板。')}
-            </small>
-          </section>
-        )}
+          {!!names.length && (
+            <section className="inputs">
+              <h3>
+                <Braces />
+                {t('Fill in variables', '填写变量')}
+              </h3>
+              {names.map((k) => (
+                <label key={k}>
+                  {k}
+                  <textarea
+                    rows={3}
+                    data-testid="variable"
+                    value={Object.hasOwn(fields, k) ? fields[k] : ''}
+                    onChange={(e) => set({ ...fields, [k]: e.target.value })}
+                    placeholder={t('Paste or type here…', '在此粘贴或输入…')}
+                  />
+                </label>
+              ))}
+              <small>
+                {t('Used for this copy only. Your template stays unchanged.', '只用于本次复制，不写入模板。')}
+              </small>
+            </section>
+          )}
+        </div>
       </div>
       <footer>
         <button className="soft" onClick={refine}>
