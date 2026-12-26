@@ -1,7 +1,7 @@
 {
   "name": "prompt-acorn",
   "productName": "PromptAcorn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A local prompt library that remembers your first words.",
   "repository": "github:wind127/prompt-acorn",
   "license": "MIT",
