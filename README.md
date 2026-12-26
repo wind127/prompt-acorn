@@ -6,20 +6,22 @@ For writers, developers and researchers who lose good prompts in old chats. Pres
 
 **[Download Windows x64 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
 
-[Install with one prompt](#install-with-one-prompt) · [15-second demo (v1.0.0)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
+[Install with one prompt](#install-with-one-prompt) · [26-second silent demo (v1.0.2)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
 
 ![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
 [Verify the single EXE](INSTALL.md#run-the-single-exe), then double-click it. It unpacks automatically in a temporary folder. No installation or administrator access required. To upgrade, quit the old copy from the tray first.
 
-<a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4">
+<a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo.mp4">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/library.png">
-    <img src="docs/media/demo.gif" width="1040" alt="Save a rough meeting prompt, lock a phrase, test two versions, and find the finished template by words that disappeared from it.">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/settings.png">
+    <img src="docs/media/demo.gif" width="1008" alt="Watch the demo. Set the shortcut to Ctrl + Alt + K, choose qwen3:8b in Ollama and turn a meeting prompt into a reusable template.">
   </picture>
 </a>
 
-*This demo shows the earlier v1.0.0 interface with sample notes, scripted input and simulated model replies. [View a still](docs/media/library.png) or [inspect the real model evaluation](docs/ai.md).*
+In [Settings](docs/media/settings.png), pick a shortcut and select Ollama. PromptAcorn fills in the address. Click **Load models**, choose a model and save. Then use **Quick capture** to save a prompt you can reuse at your next meeting.
+
+*Click the GIF for the v1.0.2 video. This scripted demo uses fictional notes, a simulated model list and simulated replies. [See the real model evaluation](docs/ai.md).*
 
 ## Install with one prompt
 

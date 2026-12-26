@@ -6,15 +6,22 @@
 
 **[下载 Windows x64 单文件 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
 
-[一句话安装](#一句话安装) · [15 秒演示（v1.0.0）](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [English](README.md) · **简体中文**
+[一句话安装](#一句话安装) · [26 秒无声演示（v1.0.2）](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo-zh-CN.mp4) · [English](README.md) · **简体中文**
 
 ![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
 [核对单文件 EXE 的校验值](INSTALL.md#直接运行单文件-exe)后，双击即可打开。程序会自动解压到临时目录，无需安装或管理员权限。升级前请先从托盘退出旧版。
 
-[![在橡果签中搜索「别猜」，从原话找到会后行动清单，在下方填入新一周的会议记录。](docs/media/chinese.png)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)
+<a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo-zh-CN.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/settings-zh-CN.png">
+    <img src="docs/media/demo-zh-CN.gif" width="1008" alt="点击观看演示。将快捷键改为 Ctrl + Alt + K，在 Ollama 中选择 qwen3:8b，把随手记下的会议提示词改成可复用的模板。">
+  </picture>
+</a>
 
-*点击图片观看旧版（v1.0.0）实录。演示使用虚构会议记录、脚本输入和模拟模型回复。[查看真实模型评测](docs/ai.md)*
+在[设置](docs/media/settings-zh-CN.png)里选好快捷键，再选 Ollama，服务地址会自动填好。点「获取模型」，选好模型并保存。用「随手记」记下提示词，下次开会换份记录就能复用。
+
+*点击动图查看 v1.0.2 视频。演示由脚本操作，使用虚构的会议记录，模型列表和回复均为模拟内容。[查看真实模型评测](docs/ai.md)*
 
 ## 一句话安装
 
@@ -42,7 +49,7 @@
 2. **有空再打磨。** 点「优化」，在左侧选中并锁定「别猜负责人」。可以自己改，也可以让 AI 把会议记录变成 `{{会议记录}}`。用同一段材料试跑两版，看看有没有把提建议的人误当成负责人，再决定用哪版。
 3. **换份材料就能复用。** 下周按 `Ctrl + K` 搜索「别猜」，或搜索新版已经删掉的「变成待办」。填入本次记录，点「复制提示词」。新材料只用于本次复制，模板保留原样。
 
-[![从随手记到下周再次复用的完整过程](docs/media/demo.gif)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)
+[![在橡果签中搜索「别猜」，从原话找到会后行动清单，在下方填入新一周的会议记录。](docs/media/chinese.png)](docs/media/chinese.png)
 
 点铅笔修改标题、分组和标签。输入新组名就能创建分组，清空则回到收件箱。常用的条目可以加星。点时钟图标查看历史，恢复旧版时也会保留刚才的版本。
 

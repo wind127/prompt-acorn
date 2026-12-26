@@ -21,7 +21,18 @@ npx tsx eval/ai-audit.ts
 .\tests\install.ps1
 ```
 
-The smoke test launches two real Electron windows, with a temporary SQLite database, a local HTTP fixture and a clipboard substitute. It exercises the desktop from first capture through restart in another language. It saves captures in `work/`. Use `node scripts/showcase.cjs` after the smoke test to create the captioned walkthrough. This step uses Segoe UI Bold on Windows. The video uses cuts between recorded states and simulated model replies.
+The smoke test launches two real Electron windows, with a temporary SQLite database, a local HTTP fixture and a clipboard substitute. It exercises the desktop from first capture through restart in another language. It saves captures in `work/`.
+
+## Rebuild the v1.0.2 walkthroughs
+
+Extract the Windows x64 ZIP into an empty directory. Run the following from the repository root in a separate Windows test session with Microsoft Edge installed. Pass the path to the unpacked app. The capture script opens real windows and needs the demo shortcuts to be available.
+
+```powershell
+node scripts/capture-demo.cjs .\release\unpacked\PromptAcorn.exe
+node scripts/showcase.cjs
+```
+
+The first script uses a fresh profile for each language. It records window images and control positions in `work/demo/` using fictional notes, an in-memory model list and reply, and a clipboard substitute. The second script adds captions and pointer cues to those images using a headless canvas. It writes the silent MP4s and looping GIFs to `release/` and updates the GIFs and reduced-motion stills in `docs/media/`. Review both languages before publishing.
 
 For the shortcut callback benchmark install Python 3 and run `python scripts/hotkey.py`. It uses a separate Windows desktop. The harness measures application response time with prepared text. See [the limitations](hotkey.md).
 
