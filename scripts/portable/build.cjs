@@ -23,7 +23,9 @@ function prepareCompiler(stage) {
     path.join(stage, 'version.h'),
     '#define APP_VERSION ' + version.replaceAll('.', ',') + ',0\n#define APP_VERSION_STR "' + version + '"\n'
   )
-  for (const file of ['launcher.c', 'launcher.rc', 'launcher.manifest'])
+  const manifest = fs.readFileSync(path.join(__dirname, 'launcher.manifest'), 'utf8')
+  fs.writeFileSync(path.join(stage, 'launcher.manifest'), manifest.replace('@APP_VERSION@', version + '.0'))
+  for (const file of ['launcher.c', 'launcher.rc'])
     fs.copyFileSync(path.join(__dirname, file), path.join(stage, file))
 }
 

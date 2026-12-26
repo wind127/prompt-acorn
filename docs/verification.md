@@ -15,6 +15,10 @@ Tested on 21 December 2026 on Windows 11 x64 build 22631, Ryzen 5 4600H, Node 22
 
 ## Single-file Windows EXE
 
+The [v1.0.2 single EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe) passed the [isolated Windows test](../scripts/verify-single.py). All 184 extracted files matched the v1.0.2 ZIP by SHA-256. Launching the EXE again restored the hidden window. The test records and revision history survived a restart, and the launcher removed both temporary runtimes.
+
+### Historical startup comparison (v1.0.0)
+
 The [smaller EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe) contains the same 184 files as the original ZIP. The [native launcher](../scripts/portable/launcher.c) decodes three Zstandard frames at a time. It uses a fresh temporary folder on each launch. There is no background service or persistent runtime cache.
 
 | Measurement | [Original EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.exe) | New EXE | Reduction |
@@ -50,4 +54,4 @@ The shortcut tests used the registered callback and a separate window in the sam
 
 The installation check used a clean directory and a clean profile on an existing Windows installation. It confirmed the window, wrote synthetic data through the packaged library, closed the window and terminated only the isolated test job before reinstalling. The first release has no previous public version to upgrade from. The two install prompts refer to the same installer. No independent third-party assistant was tested.
 
-All Windows builds are unsigned. Check the [EXE checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe.sha256) or the [ZIP manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/SHA256SUMS.txt) before use. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.
+All Windows builds are unsigned. For v1.0.2, check the [EXE checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) or the [ZIP manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt) before use. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.

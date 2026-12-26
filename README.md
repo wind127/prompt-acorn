@@ -4,11 +4,13 @@
 
 For writers, developers and researchers who lose good prompts in old chats. Press **Ctrl + Alt + Space** from any app to jot down half a thought or [save a prompt Codex just completed](#save-a-codex-completion-for-later). Even after a rewrite, your first words still find the version you kept.
 
-**[Download Windows x64 ZIP · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip)** · [SHA-256 checksums](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt) · [Install with one prompt](#install-with-one-prompt) · [15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
+**[Download Windows x64 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
+
+[Install with one prompt](#install-with-one-prompt) · [15-second demo (v1.0.0)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
 
 ![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
-[Verify the ZIP](INSTALL.md#manual-or-offline-install), extract it to a new folder and open `PromptAcorn.exe`. To upgrade, quit the old copy from the tray first. The [v1.0.0 single EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe) and demo show the earlier interface.
+[Verify the single EXE](INSTALL.md#run-the-single-exe), then double-click it. It unpacks automatically in a temporary folder. No installation or administrator access required. To upgrade, quit the old copy from the tray first.
 
 <a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4">
   <picture>
@@ -17,7 +19,7 @@ For writers, developers and researchers who lose good prompts in old chats. Pres
   </picture>
 </a>
 
-*Captured in the desktop app with sample notes, scripted input and simulated model replies. [View a still](docs/media/library.png) or [inspect the real model evaluation](docs/ai.md).*
+*This demo shows the earlier v1.0.0 interface with sample notes, scripted input and simulated model replies. [View a still](docs/media/library.png) or [inspect the real model evaluation](docs/ai.md).*
 
 ## Install with one prompt
 
@@ -27,7 +29,7 @@ For a ZIP installation, paste this into a local AI assistant that can run comman
 Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md and keep my data.
 ```
 
-The ZIP and older single EXE are unsigned and share the same local library. [Installation and verification](INSTALL.md). No account, developer tools or API key required to start.
+Both builds are unsigned and share the same local library. [Install the ZIP manually or offline](INSTALL.md#manual-or-offline-install). No account, developer tools or API key required to start.
 
 ## Save a Codex completion for later
 
@@ -69,7 +71,7 @@ Click **Save settings** to apply your changes. Opening settings makes no network
 
 - Capture, edit, search, version history and copy work offline. The app never watches the clipboard. Closing the main window keeps the shortcut active. Choose **Quit** in the tray to exit.
 - The app stores prompts as readable SQLite data in `%APPDATA%\PromptAcorn`. Windows protects saved model settings through Electron's secure storage. Keep your Windows account and backup files private.
-- Use **Import & export** for a complete JSON backup or a readable Markdown copy. Exports exclude AI settings. JSON imports accept up to 256 MiB, skip identical entries and keep conflicting content separately. For a larger library, quit the app and back up the data directory. To upgrade, quit the running copy and extract the new ZIP into a fresh folder.
+- Use **Import & export** for a complete JSON backup or a readable Markdown copy. Exports exclude AI settings. JSON imports accept up to 256 MiB, skip identical entries and keep conflicting content separately. For a larger library, quit the app and back up the data directory. To upgrade, quit the running copy and open the new EXE or extract the new ZIP into a fresh folder.
 - Windows x64 is the tested platform. There is no cloud sync. [Install and upgrade instructions](INSTALL.md) include offline installation.
 
 ## Evidence and source
