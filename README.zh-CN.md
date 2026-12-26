@@ -2,7 +2,7 @@
 
 **你还记得「别猜负责人」这句话。那条提示词存哪儿了？**
 
-写文章、写代码、做研究时，好用的提示词常常散落在旧对话里。按 **Ctrl + Alt + Space**，先记下半句话，继续手头的事。哪怕后来换了标题、改了措辞，搜最初的原话，依然能找到你选定的版本。
+写文章、写代码、做研究时，好用的提示词常常散落在旧对话里。按 **Ctrl + Alt + Space**，可以随手记下半句话，也可以[暂存 Codex 刚补全的提示词](#暂存-codex-补全的提示词)。哪怕后来换了标题、改了措辞，搜最初的原话，依然能找到你选定的版本。
 
 **[下载 Windows x64 单文件 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe)** · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [一句话安装](#一句话安装) · [15 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [English](README.md) · **简体中文**
 
@@ -23,6 +23,16 @@
 ```
 
 两个版本均未签名，共用同一个本地资料库。[查看 EXE 校验与 ZIP 手动安装步骤](INSTALL.md#安装橡果签)。记录提示词无需账号、开发环境或 API 密钥。
+
+## 暂存 Codex 补全的提示词
+
+你还在排查导出失败的原因，Codex 已经在输入框里补全了下一条提示词。你想等问题修好后再发。
+
+> 给导出功能补测试，覆盖空表、中文文件名和同名文件。
+
+1. **先剪切。** 接受补全后，在 Codex 输入框里按 `Ctrl + A` 全选，再按 `Ctrl + X` 剪切。
+2. **存入收件箱。** 橡果签运行时，按 `Ctrl + Alt + Space` 打开「随手记」，按 `Ctrl + V` 粘贴，再按 `Ctrl + Enter` 保存。
+3. **修好后再用。** 打开橡果签的「收件箱」，按 `Ctrl + K` 搜「中文文件名」。选中这条记录，点「复制提示词」，再粘回 Codex 输入框。
 
 ## 下周开会，再用一次
 

@@ -2,7 +2,7 @@
 
 **You remember “don’t guess the owner.” Where did you save that prompt?**
 
-For writers, developers and researchers who lose good prompts in old chats. Press **Ctrl + Alt + Space** from any app, jot down half a thought, and get back to work. Even after a rewrite, your first words still find the version you kept.
+For writers, developers and researchers who lose good prompts in old chats. Press **Ctrl + Alt + Space** from any app to jot down half a thought or [save a prompt Codex just completed](#save-a-codex-completion-for-later). Even after a rewrite, your first words still find the version you kept.
 
 **[Download Windows x64 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe)** · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [Install with one prompt](#install-with-one-prompt) · [15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
 
@@ -28,6 +28,16 @@ Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/
 ```
 
 Both builds are unsigned and share the same local library. [Check the EXE or install the ZIP manually](INSTALL.md). No account, developer tools or API key required to start.
+
+## Save a Codex completion for later
+
+While you’re tracking down an export bug, Codex completes a prompt you’d like to send after the fix.
+
+> Add export tests for empty tables, Chinese filenames and duplicate filenames.
+
+1. **Cut the prompt.** Accept the completion, then press `Ctrl + A` in the Codex input box to select the full prompt and `Ctrl + X` to cut it.
+2. **Save it to Inbox.** With PromptAcorn running, press `Ctrl + Alt + Space` to open **Quick capture**, `Ctrl + V` to paste and `Ctrl + Enter` to save.
+3. **Pick it up after the fix.** Open **Inbox** in PromptAcorn, press `Ctrl + K` and search for `Chinese filenames`. Select the result, click **Copy prompt** and paste it back into Codex.
 
 ## A second meeting, a week later
 
