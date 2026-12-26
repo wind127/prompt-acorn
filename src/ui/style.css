@@ -1412,6 +1412,97 @@ dialog > footer {
   box-shadow: none;
 }
 
+.preferences .pair {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.preferences :is(input:not([type='checkbox']), select) {
+  height: 42px;
+  font-size: 14.5px;
+}
+
+.service-field,
+.key-field,
+.model-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.field-heading,
+.model-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-heading label,
+.model-controls button {
+  flex: none;
+}
+
+.field-heading .check {
+  margin-left: auto;
+  font-size: 12.5px;
+  accent-color: var(--pine-700);
+}
+
+.field-heading .check input {
+  margin: 0;
+}
+
+.field-heading .endpoint {
+  margin: -3px -5px -3px auto;
+  padding: 3px 5px;
+  font-size: 12px;
+  font-weight: 560;
+  color: var(--text-muted);
+}
+
+.endpoint svg {
+  width: 13px;
+  height: 13px;
+}
+
+.endpoint span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.model-controls .soft {
+  height: 42px;
+  padding-inline: 12px;
+}
+
+@media (max-height: 690px) {
+  .preferences {
+    gap: 9px;
+    padding-block: 12px;
+  }
+  .preferences .pair {
+    padding-bottom: 10px;
+  }
+  .preferences :is(input:not([type='checkbox']), select, .model-controls .soft) {
+    height: 36px;
+    padding-block: 5px;
+  }
+}
+
+@media (max-width: 510px) {
+  .preferences .pair {
+    grid-template-columns: 1fr;
+  }
+  .preferences .shortcut-custom,
+  .field-heading {
+    flex-wrap: wrap;
+  }
+  .preferences .shortcut-custom select {
+    min-width: 88px;
+  }
+}
+
 /* Version history items */
 .rev {
   padding: 14px 16px;

@@ -16,6 +16,7 @@ delete environment.ELECTRON_RUN_AS_NODE
 let app, page
 const faults = []
 const asks = []
+let lookups = 0
 const note = 'Turn meeting notes into tasks. Don’t guess the owner.'
 const template =
   'Turn {{meeting notes}} into an action list.\nFor each task, list the owner and deadline. Don’t guess the owner. Mark missing details as “To confirm”.\nKeep open proposals separate.'
@@ -24,6 +25,14 @@ const reply = 'Send the budget · To confirm · Friday\n\nOpen proposal\nRedesig
 const server = http.createServer(async (req, res) => {
   let body = ''
   for await (const part of req) body += part
+  if (req.method === 'GET' && req.url === '/v1/models') {
+    assert.equal(body, '')
+    assert.equal(req.headers.authorization, 'Bearer synthetic-credential')
+    lookups++
+    res.setHeader('Content-Type', 'application/json')
+    res.end(JSON.stringify({ data: [{ id: 'demo-fixture' }] }))
+    return
+  }
   const request = JSON.parse(body)
   asks.push(request)
   const text =
@@ -152,9 +161,34 @@ async function scenario() {
   await ctl('.studio input').fill('Turn the notes into a variable. Separate proposals from decisions.')
   await click('Connect AI')
   const form = ctl('dialog').last()
-  await form.locator('input[placeholder^="http"]').fill('http://127.0.0.1:' + server.address().port + '/v1')
-  await form.locator('input[placeholder^="e.g."]').fill('demo-fixture')
-  await form.locator('[type=password]').fill('synthetic-credential')
+  const service = form.getByLabel('AI service')
+  assert.equal(await service.inputValue(), 'none')
+  assert.equal(await form.locator('input').count(), 0)
+  const shortcut = form.getByLabel('Global shortcut')
+  await shortcut.selectOption('custom')
+  await form.getByLabel('Shift', { exact: true }).check()
+  await form.getByLabel('Shortcut key').selectOption('F3')
+  await shortcut.selectOption('Ctrl+Alt+Space')
+  await shortcut.selectOption('custom')
+  assert.equal(await form.getByLabel('Shift', { exact: true }).isChecked(), true)
+  assert.equal(await form.getByLabel('Shortcut key').inputValue(), 'F3')
+  await shortcut.selectOption('Ctrl+Alt+Space')
+  await service.selectOption('ollama')
+  assert.equal(await form.locator('[type=password]').count(), 0)
+  await service.selectOption('openai')
+  assert.ok(await form.locator('#model').inputValue())
+  await click('Save settings')
+  await form.getByText('Enter your API key.').waitFor()
+  await form.getByLabel('API key').fill('unused-credential')
+  await service.selectOption('custom')
+  assert.equal(await form.getByLabel('API key').inputValue(), '')
+  await form.getByLabel('API base URL').fill('http://127.0.0.1:' + server.address().port + '/v1')
+  await form.getByLabel('API key').fill('synthetic-credential')
+  assert.equal(lookups, 0)
+  await click('Load models')
+  await form.locator('select#model').waitFor()
+  assert.equal(await form.locator('#model').inputValue(), 'demo-fixture')
+  assert.equal(lookups, 1)
   await click('Save settings')
   assert.equal(asks.length, 0)
   await snap('before')
@@ -217,6 +251,19 @@ async function scenario() {
   await page.getByText('全部提示词', { exact: true }).first().waitFor()
   assert.equal(await ctl('.inputs textarea').inputValue(), '')
   assert.equal(await page.evaluate(async () => (await acorn.settings()).hasKey), true)
+  await click('设置')
+  const savedForm = ctl('dialog')
+  assert.equal(await savedForm.locator('#service').inputValue(), 'custom')
+  assert.equal(await savedForm.locator('#model').inputValue(), 'demo-fixture')
+  assert.equal(await savedForm.locator('[type=password]').inputValue(), '')
+  await savedForm.locator('[type=password]').fill('   ')
+  await click('获取模型')
+  await savedForm.getByText('刷新列表').waitFor()
+  assert.equal(lookups, 2)
+  await savedForm.getByLabel('接口地址').fill('http://localhost:1234/v1')
+  assert.equal(await savedForm.locator('#model').inputValue(), '')
+  await click('取消')
+  assert.equal(await page.evaluate(async () => (await acorn.settings()).hasKey), true)
   await snap('zh')
   await app.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows()
@@ -248,7 +295,7 @@ async function scenario() {
   await snap('chinese')
   assert.deepEqual(faults, [])
   console.log(
-    'PASS: first launch, shortcut capture, group + tags, favorite, protected AI rewrite, two test runs, original search, variable copy, rollback, export/reimport, encrypted key, restart, Simplified Chinese, minimum window size.'
+    'PASS: first launch, shortcut capture and presets, group + tags, favorite, AI service presets and model discovery, protected AI rewrite, two test runs, original search, variable copy, rollback, export/reimport, encrypted key, restart, Simplified Chinese, minimum window size.'
   )
 }
 scenario()

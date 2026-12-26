@@ -4,7 +4,7 @@ import {
 } from 'electron'
 import { mkdirSync, readFileSync, statSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
-import { ask, type AIRequest } from './ai'
+import { ask, listModels, type AIRequest } from './ai'
 import { rememberFocus } from './focus'
 import { Library } from './library'
 import { Preferences, writeAtomic, type Vault } from './settings'
@@ -83,6 +83,7 @@ let quitting = false
 let returnFocus: (() => void) | undefined
 let quickReady: Promise<void>
 const requests = new Set<AbortController>()
+let modelLookup: AbortController | undefined
 
 function windowFor(capture: boolean) {
   const win = new BrowserWindow({
@@ -199,8 +200,20 @@ async function importBackup() {
 }
 
 function cancelRequests() {
+  modelLookup?.abort()
   for (const request of requests) request.abort()
   requests.clear()
+}
+
+async function lookupModels(endpoint: string, key?: string) {
+  modelLookup?.abort()
+  const controller = new AbortController()
+  modelLookup = controller
+  try {
+    return await listModels(prefs.ai, endpoint, key, prefs.lang, controller.signal)
+  } finally {
+    if (modelLookup === controller) modelLookup = undefined
+  }
 }
 
 async function askModel(request: AIRequest) {
@@ -258,6 +271,7 @@ function installIPC() {
           trayMenu()
           refresh()
           return done(settings())
+        case 'listModels': return done(await lookupModels(first, second))
         case 'ask': return done(await askModel(first))
         case 'cancel': return done(cancelRequests())
         default: return { ok: false, error: 'Unknown operation' }

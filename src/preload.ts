@@ -25,6 +25,7 @@ const api: Acorn = {
   copy: text => call('copy', text),
   settings: () => call('settings'),
   configure: patch => call('configure', patch),
+  listModels: (endpoint, key) => call('listModels', endpoint, key),
   ask: request => call('ask', request),
   cancel: () => call('cancel'),
   showQuick: () => call('showQuick'),

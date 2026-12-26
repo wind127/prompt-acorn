@@ -4,11 +4,11 @@
 
 For writers, developers and researchers who lose good prompts in old chats. Press **Ctrl + Alt + Space** from any app to jot down half a thought or [save a prompt Codex just completed](#save-a-codex-completion-for-later). Even after a rewrite, your first words still find the version you kept.
 
-**[Download Windows x64 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe)** · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [Install with one prompt](#install-with-one-prompt) · [15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
+**[Download Windows x64 ZIP · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip)** · [SHA-256 checksums](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt) · [Install with one prompt](#install-with-one-prompt) · [15-second video](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
-Double-click the 122.5 MiB EXE to start. It unpacks automatically in a temporary folder. No installation or administrator access required. [Verify the unsigned EXE](INSTALL.md#run-the-single-exe).
+[Verify the ZIP](INSTALL.md#manual-or-offline-install), extract it to a new folder and open `PromptAcorn.exe`. To upgrade, quit the old copy from the tray first. The [v1.0.0 single EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe) and demo show the earlier interface.
 
 <a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4">
   <picture>
@@ -27,7 +27,7 @@ For a ZIP installation, paste this into a local AI assistant that can run comman
 Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md and keep my data.
 ```
 
-Both builds are unsigned and share the same local library. [Check the EXE or install the ZIP manually](INSTALL.md). No account, developer tools or API key required to start.
+The ZIP and older single EXE are unsigned and share the same local library. [Installation and verification](INSTALL.md). No account, developer tools or API key required to start.
 
 ## Save a Codex completion for later
 
@@ -51,7 +51,15 @@ Use the pencil to change the title, group and tags. A blank group returns an ite
 
 ## Optional AI
 
-Open **Settings** and enter an OpenAI-compatible Chat Completions base URL, a model name and a key if needed. For a running local service, use its loopback address, such as `http://localhost:11434/v1`, and a model already installed there. Remote endpoints require HTTPS.
+In **Settings**, pick a global shortcut or choose **Custom** to build your own. Leave **AI service** set to **Off** to capture and search prompts offline.
+
+To use AI, choose a service. PromptAcorn fills in the address for each preset.
+
+- **On this PC.** Start Ollama or LM Studio, click **Load models** and choose an installed chat model.
+- **Cloud.** Select OpenAI, DeepSeek or Qwen (Beijing), paste your API key and keep the suggested model or choose another.
+- **Custom.** Enter an OpenAI-compatible Chat Completions base URL. Remote addresses require HTTPS. If the service cannot list models, enter the model name manually.
+
+Click **Save settings** to apply your changes. Opening settings makes no network requests. **Load models** queries the selected service without sending prompts. Changing the address prevents the previous key from being used at the new address.
 
 **Generate** sends the current text, locked phrase and editing goal. **Run both** sends the two prompts with their sample inputs in separate requests. Review the previews first. Your provider may charge for use. AI suggestions are experimental. Check names, quantities and exceptions before accepting an edit.
 
@@ -61,7 +69,7 @@ Open **Settings** and enter an OpenAI-compatible Chat Completions base URL, a mo
 
 - Capture, edit, search, version history and copy work offline. The app never watches the clipboard. Closing the main window keeps the shortcut active. Choose **Quit** in the tray to exit.
 - The app stores prompts as readable SQLite data in `%APPDATA%\PromptAcorn`. Windows protects saved model settings through Electron's secure storage. Keep your Windows account and backup files private.
-- Use **Import & export** for a complete JSON backup or a readable Markdown copy. Exports exclude AI settings. JSON imports accept up to 256 MiB, skip identical entries and keep conflicting content separately. For a larger library, quit the app and back up the data directory. To upgrade, quit the running copy and open the new EXE or extract the new ZIP into a fresh folder.
+- Use **Import & export** for a complete JSON backup or a readable Markdown copy. Exports exclude AI settings. JSON imports accept up to 256 MiB, skip identical entries and keep conflicting content separately. For a larger library, quit the app and back up the data directory. To upgrade, quit the running copy and extract the new ZIP into a fresh folder.
 - Windows x64 is the tested platform. There is no cloud sync. [Install and upgrade instructions](INSTALL.md) include offline installation.
 
 ## Evidence and source

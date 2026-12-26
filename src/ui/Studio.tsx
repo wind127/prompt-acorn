@@ -2,6 +2,7 @@ import { useRef, useState, useMemo } from 'react'
 import { diffWordsWithSpace } from 'diff'
 import { Sparkles, Columns2, LockKeyhole, Play, Check, Settings2, X, SquarePen, FileDiff } from 'lucide-react'
 import type { Settings, Entry } from '../contract'
+import { identify, needsKey } from './providers'
 import { api, useT, Modal, message } from './parts'
 import { tokens, fill } from './text'
 
@@ -33,7 +34,7 @@ export function Studio({
     () => (changes && candidate ? diffWordsWithSpace(entry.body, candidate, { timeout: 60 }) : undefined),
     [changes, candidate, entry.body]
   )
-  const ready = s.model && s.endpoint
+  const ready = s.model && s.endpoint && (s.hasKey || !needsKey(identify(s)))
   const reset = () => {
     show([])
     fail('')

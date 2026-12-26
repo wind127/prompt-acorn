@@ -2,7 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
 import { createServer, RequestListener } from 'node:http'
-import { ask, endpointFor, modelMessages, validateSuggestion } from '../src/ai'
+import { ask, endpointFor, listModels, modelMessages, validateSuggestion } from '../src/ai'
 import type { AIConfig, AIRequest } from '../src/ai'
 import { trials, renderTrial, usableSlots } from '../eval/ai-trials'
 
@@ -58,6 +58,97 @@ test('endpoint normalization allows OpenAI-compatible prefixes and loopback HTTP
     'not a URL',
   ])
     assert.throws(() => endpointFor(url), /HTTPS/)
+})
+
+test('model discovery sends only GET and uses saved credentials only at the exact saved address', async (t) => {
+  const requests: unknown[] = []
+  const { config, close } = await local(async (req, res) => {
+    let body = ''
+    for await (const chunk of req) body += chunk
+    requests.push([req.method, req.url, req.headers.authorization, body])
+    res.end(
+      JSON.stringify({
+        data: [
+          { id: 'qwen3:8b', other: 'metadata' },
+          { id: '示例模型' },
+          { id: ' qwen3:8b ' },
+          null,
+          {},
+          { id: 3 },
+          { id: ' ' },
+          { id: 'bad\nname' },
+          { id: req.headers.authorization },
+        ],
+      })
+    )
+  })
+  t.after(close)
+  const base = config.endpoint
+  const lookup = (endpoint: string, key?: string) => listModels(config, endpoint, key, 'en', signal())
+  for (const ids of [
+    await lookup(base),
+    await lookup(base, ''),
+    await lookup(base + '/'),
+    await lookup(base + '/proxy/v1/'),
+    await lookup(base + '/proxy/v1/chat/completions', ' new-key '),
+  ])
+    assert.deepEqual(ids, ['qwen3:8b', '示例模型'])
+  await assert.rejects(lookup('http://192.168.0.1'), /HTTPS/)
+  await assert.rejects(lookup(base, 'bad\nkey'), /Access denied/)
+  assert.deepEqual(requests, [
+    ['GET', '/v1/models', 'Bearer dummy-key', ''],
+    ['GET', '/v1/models', undefined, ''],
+    ['GET', '/v1/models', undefined, ''],
+    ['GET', '/proxy/v1/models', undefined, ''],
+    ['GET', '/proxy/v1/models', 'Bearer new-key', ''],
+  ])
+})
+
+test('model discovery rejects redirects and unsafe replies without exposing service diagnostics', async (t) => {
+  const replies: [number, string][] = [
+    [307, 'secret'],
+    [401, 'secret'],
+    [404, 'secret'],
+    [200, 'secret'],
+    [200, '{"data":"secret"}'],
+    [200, 'x'.repeat(2_000_001)],
+    [200, JSON.stringify({ data: Array.from({ length: 2001 }, (_, i) => ({ id: String(i) })) })],
+    [200, '{"data":[]}'],
+  ]
+  const { config, close } = await local((_, res) => {
+    const [code, body] = replies.shift()!
+    res.writeHead(code, { Location: '/other' })
+    res.end(body)
+  })
+  t.after(close)
+  const lookup = () => listModels(config, config.endpoint, undefined, 'zh', signal())
+  for (const reason of [/跳转/, /密钥/, /模型列表/, /模型列表/, /模型列表/, /过长/, /模型列表/]) {
+    await assert.rejects(lookup(), (err) => {
+      assert(err instanceof Error)
+      assert.match(err.message, reason)
+      assert.doesNotMatch(err.message, /secret|dummy-key/)
+      return true
+    })
+  }
+  assert.deepEqual(await lookup(), [])
+})
+
+test('model discovery can be cancelled and times out after ten seconds', async (t) => {
+  const timeout = new AbortController()
+  const { config, close } = await local((_, res) => {
+    res.write('{"data":')
+    setImmediate(() => timeout.abort())
+  })
+  t.after(close)
+  const lookup = (s: AbortSignal) => listModels(config, config.endpoint, undefined, 'en', s)
+  await assert.rejects(lookup(AbortSignal.abort('secret')), { message: 'Request cancelled.' })
+  let duration = 0
+  t.mock.method(AbortSignal, 'timeout', (ms: number) => {
+    duration = ms
+    return timeout.signal
+  })
+  await assert.rejects(lookup(signal()), /10 seconds/)
+  assert.equal(duration, 10_000)
 })
 
 test('refine sends exactly the selected text, lock and goal to the configured model', async (t) => {

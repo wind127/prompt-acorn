@@ -20,7 +20,8 @@ import {
   SearchX,
 } from 'lucide-react'
 import type { Entry, Settings, Hit, EntryPatch } from '../contract'
-import { keys, api, message, Language, useT, Quick, Acorn, Mascot, Modal, Preferences } from './parts'
+import { keys, api, message, Language, useT, Quick, Acorn, Mascot, Modal } from './parts'
+import { Preferences } from './Preferences'
 import { Studio } from './Studio'
 import { Detail, Mark } from './Detail'
 import './style.css'
@@ -529,6 +530,7 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
       {prefs && (
         <Preferences
           settings={s}
+          focusService={modal === 'studio'}
           done={(next) => {
             settings(next)
             setup(false)

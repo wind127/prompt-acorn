@@ -26,6 +26,8 @@ export interface Acorn {
   copy(text: string): Promise<void>
   settings(): Promise<Settings>
   configure(patch: SettingsPatch): Promise<Settings>
+  /** Omit key to reuse it at the exact saved URL. Pass '' to request without authentication. */
+  listModels(endpoint: string, key?: string): Promise<string[]>
   ask(request: AIRequest): Promise<string>
   cancel(): Promise<void>
   showQuick(): Promise<void>

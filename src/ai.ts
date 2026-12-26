@@ -13,12 +13,14 @@ const messages = {
   input: ['Enter a prompt and check the selected text.', '请填写提示词，并检查选中的内容。'],
   cancelled: ['Request cancelled.', '请求已取消。'],
   timeout: ['No response within 90 seconds. Try again.', '90 秒内未收到完整回复，请重试。'],
+  modelsTimeout: ['No model list within 10 seconds. Retry or enter the model name.', '10 秒内未收到模型列表，请重试或手动填写模型名称。'],
   network: ['Cannot reach the model. Check the address and connection.', '无法连接模型，请检查地址和网络。'],
   redirect: ['The server redirected the request. Enter its final address.', '服务端要求跳转，请直接填写最终地址。'],
   auth: ['Access denied. Check your API key and model permissions.', '访问被拒绝，请检查密钥和模型权限。'],
   busy: ['Model limit reached. Try again later.', '模型请求受限，请稍后重试。'],
   service: ['Model request failed. Check the endpoint and model.', '模型请求失败，请检查接口地址和模型。'],
   response: ['Expected a non-empty Chat Completions text response.', '未收到有效的 Chat Completions 文本回复。'],
+  models: ['Cannot load models. Check the address or enter the model name.', '无法获取模型列表，请检查地址或手动填写模型名称。'],
   oversized: ['The model response was too large.', '模型回复过长。'],
   incomplete: ['The reply was cut short. Try a shorter prompt.', '回复不完整，请缩短输入后重试。'],
   changed: ['The suggestion lost a locked phrase or variable. Original kept. Try again.', '建议未保留原有变量或锁定的文字。已保留原稿，请重试。'],
@@ -87,9 +89,9 @@ export function validateSuggestion(request: AIRequest, output: string): string {
   return output
 }
 
-async function readText(response: Response, lang: AIRequest['lang']) {
+async function readJSON(response: Response, lang: AIRequest['lang'], invalid: 'models' | 'response') {
   const reader = response.body?.getReader()
-  if (!reader) throw error(lang, 'response')
+  if (!reader) throw error(lang, invalid)
   const decoder = new TextDecoder()
   let size = 0
   let data = ''
@@ -103,11 +105,66 @@ async function readText(response: Response, lang: AIRequest['lang']) {
     }
     data += decoder.decode(chunk.value, { stream: true })
   }
-  const choice = JSON.parse(data + decoder.decode())?.choices?.[0]
-  if (choice?.finish_reason && choice.finish_reason !== 'stop') throw error(lang, 'incomplete')
-  const answer = choice?.message?.content
-  if (typeof answer !== 'string' || !answer.trim()) throw error(lang, 'response')
-  return answer
+  return JSON.parse(data + decoder.decode())
+}
+
+async function requestJSON(url: string, key: string, lang: AIRequest['lang'], signal: AbortSignal, body?: string) {
+  const listing = body === undefined
+  const invalid = listing ? 'models' : 'response'
+  const timeout = AbortSignal.timeout(listing ? 10_000 : 90_000)
+  const headers: Record<string, string> = {}
+  if (!listing) headers['Content-Type'] = 'application/json'
+  if (key) headers.Authorization = 'Bearer ' + key
+
+  try {
+    const response = await fetch(url, {
+      method: listing ? 'GET' : 'POST', headers, redirect: 'manual', credentials: 'omit',
+      signal: AbortSignal.any([signal, timeout]),
+      body,
+    })
+    if (!response.ok) {
+      void response.body?.cancel().catch(() => {})
+      const code = response.status
+      const reason = code >= 300 && code < 400 ? 'redirect' : code === 401 || code === 403 ? 'auth'
+        : code === 429 ? 'busy' : listing ? 'models' : 'service'
+      throw error(lang, reason, code)
+    }
+    const result = await readJSON(response, lang, invalid)
+    signal.throwIfAborted()
+    return result
+  } catch (cause) {
+    // Never forward an untrusted provider body, network diagnostic or abort reason to the UI.
+    if (signal.aborted) throw error(lang, 'cancelled')
+    if (timeout.aborted) throw error(lang, listing ? 'modelsTimeout' : 'timeout')
+    if (cause instanceof SyntaxError) throw error(lang, invalid)
+    if (cause instanceof ModelError) throw cause
+    throw error(lang, 'network')
+  }
+}
+
+/** A settings lookup never sends prompt text or changes the saved configuration. */
+export async function listModels(
+  saved: AIConfig, endpoint: string, key: string | undefined, lang: AIRequest['lang'], signal: AbortSignal
+): Promise<string[]> {
+  if (typeof endpoint !== 'string' || endpoint.length > 16_384) throw error(lang, 'endpoint')
+  const url = endpointFor(endpoint, lang).replace(/\/chat\/completions$/, '/models')
+  if (key !== undefined && (typeof key !== 'string' || key.length > 16_384 || /[\u0000-\u001f\u007f]/.test(key))) {
+    throw error(lang, 'auth')
+  }
+  const token = key === undefined && endpoint === saved.endpoint ? saved.key : key?.trim() ?? ''
+  const result = await requestJSON(url, token, lang, signal)
+  if (!Array.isArray(result?.data)) throw error(lang, 'models')
+  const ids = new Set<string>()
+  for (const item of result.data) {
+    const id = item?.id
+    // Only return usable IDs, never a reflected credential or provider metadata.
+    if (typeof id !== 'string' || !id.trim() || id.length > 16_384 ||
+        /[\u0000-\u001f\u007f]/.test(id) || (token && id.includes(token))) continue
+    ids.add(id.trim())
+    // Bound the number of native menu entries even for a compact, malformed catalog.
+    if (ids.size > 2_000) throw error(lang, 'models')
+  }
+  return [...ids]
 }
 
 export async function ask(config: AIConfig, request: AIRequest, signal: AbortSignal): Promise<string> {
@@ -115,32 +172,11 @@ export async function ask(config: AIConfig, request: AIRequest, signal: AbortSig
   if (!config?.model?.trim() || !config.endpoint?.trim()) throw error(lang, 'config')
   const url = endpointFor(config.endpoint, lang)
   const turns = modelMessages(request)
-  const timeout = AbortSignal.timeout(90_000)
-  const headers: Record<string, string> = { 'Content-Type': 'application/json' }
-  if (config.key?.trim()) headers.Authorization = 'Bearer ' + config.key.trim()
-
-  try {
-    const response = await fetch(url, {
-      method: 'POST', headers, redirect: 'manual', credentials: 'omit',
-      signal: AbortSignal.any([signal, timeout]),
-      body: JSON.stringify({ model: config.model.trim(), messages: turns, stream: false }),
-    })
-    if (!response.ok) {
-      void response.body?.cancel().catch(() => {})
-      const code = response.status
-      const reason = code >= 300 && code < 400 ? 'redirect' : code === 401 || code === 403 ? 'auth'
-        : code === 429 ? 'busy' : 'service'
-      throw error(lang, reason, code)
-    }
-    const answer = await readText(response, lang)
-    signal.throwIfAborted()
-    return validateSuggestion(request, answer)
-  } catch (cause) {
-    // Never forward an untrusted provider body, network diagnostic or abort reason to the UI.
-    if (signal.aborted) throw error(lang, 'cancelled')
-    if (timeout.aborted) throw error(lang, 'timeout')
-    if (cause instanceof SyntaxError) throw error(lang, 'response')
-    if (cause instanceof ModelError) throw cause
-    throw error(lang, 'network')
-  }
+  const result = await requestJSON(url, config.key?.trim(), lang, signal,
+    JSON.stringify({ model: config.model.trim(), messages: turns, stream: false }))
+  const choice = result?.choices?.[0]
+  if (choice?.finish_reason && choice.finish_reason !== 'stop') throw error(lang, 'incomplete')
+  const answer = choice?.message?.content
+  if (typeof answer !== 'string' || !answer.trim()) throw error(lang, 'response')
+  return validateSuggestion(request, answer)
 }

@@ -4,11 +4,11 @@
 
 写文章、写代码、做研究时，好用的提示词常常散落在旧对话里。按 **Ctrl + Alt + Space**，可以随手记下半句话，也可以[暂存 Codex 刚补全的提示词](#暂存-codex-补全的提示词)。哪怕后来换了标题、改了措辞，搜最初的原话，依然能找到你选定的版本。
 
-**[下载 Windows x64 单文件 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe)** · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64.zip) · [一句话安装](#一句话安装) · [15 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [English](README.md) · **简体中文**
+**[下载 Windows x64 便携 ZIP · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip)** · [SHA-256 校验文件](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt) · [一句话安装](#一句话安装) · [15 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4) · [English](README.md) · **简体中文**
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.0-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.0) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
 
-下载单文件 EXE（122.5 MiB），双击后稍等几秒即可打开。程序会自动解压到临时目录，无需手动解压、安装或管理员权限。文件未签名，可先[核对校验值](INSTALL.md#直接运行单文件-exe)。
+[核对 ZIP 校验值](INSTALL.md#安装橡果签)，将压缩包完整解压到新文件夹，双击 `PromptAcorn.exe`。升级前请先从托盘退出旧版。[单文件 EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-v1.0.0-win-x64-fast.exe) 和演示视频仍为 v1.0.0，未包含新版设置页。
 
 [![在橡果签中搜索「别猜」，从原话找到会后行动清单，在下方填入新一周的会议记录。](docs/media/chinese.png)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.0/PromptAcorn-demo.mp4)
 
@@ -22,7 +22,7 @@
 按 https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md 安装并打开橡果签，保留已有数据。
 ```
 
-两个版本均未签名，共用同一个本地资料库。[查看 EXE 校验与 ZIP 手动安装步骤](INSTALL.md#安装橡果签)。记录提示词无需账号、开发环境或 API 密钥。
+新版 ZIP 和旧版单文件 EXE 均未签名，共用同一个本地资料库。[查看 EXE 校验与 ZIP 手动安装步骤](INSTALL.md#安装橡果签)。记录提示词无需账号、开发环境或 API 密钥。
 
 ## 暂存 Codex 补全的提示词
 
@@ -46,7 +46,15 @@
 
 ## 需要 AI 时再连接
 
-在「设置」填入兼容 OpenAI Chat Completions 的接口地址、模型名和所需密钥。已有本地服务时可填 `http://localhost:11434/v1` 和本机已安装的模型名。远程服务须使用 HTTPS。
+在「设置」里可以直接选全局快捷键，也可以选「自定义」组合按键。只想记录和搜索提示词，保留「不使用 AI」即可。
+
+需要打磨提示词时，在「AI 服务」里选择服务，橡果签会自动填好预设地址。
+
+- **本机**　启动 Ollama 或 LM Studio，点「获取模型」，从列表里选一个已安装的对话模型。
+- **云端**　选择 OpenAI、DeepSeek 或通义千问（北京），粘贴 API 密钥，再确认预填的模型或另选一个。
+- **自定义**　填写兼容 OpenAI Chat Completions 的接口地址。远程地址须使用 HTTPS。服务不提供模型列表时，可以手动填写模型名称。
+
+点「保存设置」生效。打开设置不会联网。「获取模型」只向所选服务查询列表，不发送提示词。更换地址后，原密钥不会用于新地址。
 
 「生成建议」会发送当前正文、锁定的原话和优化目标。「试跑两版」会分两次发送填入样例的提示词，发送前可展开预览。服务商可能收费。AI 改写仍是实验功能，采用前请核对人名、数字和例外条件。
 
@@ -54,7 +62,7 @@
 
 - 记录、编辑、搜索、历史版本和复制均可离线使用。应用不监听剪贴板。关闭主窗口后可继续使用快捷键，彻底退出请在系统托盘选择「退出」。
 - 提示词以可读取的 SQLite 数据保存在 `%APPDATA%\PromptAcorn`。模型设置使用 Electron 调用 Windows 的加密存储。请妥善保管系统账号和备份。
-- 「导入与导出」提供完整 JSON 备份和方便阅读的 Markdown，两者都不含 AI 设置。JSON 导入上限为 256 MiB，跳过相同条目，冲突条目分别保留。更大的资料库请退出程序后备份整个数据目录。升级时先退出旧版，再打开新版 EXE 或将新版 ZIP 解压到新目录。
+- 「导入与导出」提供完整 JSON 备份和方便阅读的 Markdown，两者都不含 AI 设置。JSON 导入上限为 256 MiB，跳过相同条目，冲突条目分别保留。更大的资料库请退出程序后备份整个数据目录。升级时先退出旧版，再将新版 ZIP 解压到新目录。
 - 当前验证平台为 Windows x64，暂不提供云同步。可在「设置」中切换中英文界面。
 
 ## 评测与源码
