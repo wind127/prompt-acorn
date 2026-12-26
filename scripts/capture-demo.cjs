@@ -5,7 +5,8 @@ const path = require('node:path')
 const { _electron: electron } = require('playwright-core')
 
 const root = path.join(__dirname, '..')
-const output = path.join(root, 'work', 'demo')
+const codex = process.argv[3] === '--codex'
+const output = path.join(root, 'work', 'demo', codex ? 'codex' : '')
 const exe = path.resolve(process.argv[2])
 const manifest = require(path.join(path.dirname(exe), 'resources/app/package.json'))
 assert.equal(manifest.name, 'prompt-acorn')
@@ -13,6 +14,11 @@ assert.equal(manifest.version, '1.0.2')
 
 const samples = {
   en: {
+    codex: {
+      title: 'Export tests',
+      prompt: 'Add export tests for empty tables, Chinese filenames and duplicate filenames.',
+      query: 'Chinese filenames',
+    },
     examples: [
       ['Interview highlights', 'Research', 'Find three themes in the transcript. Quote one line for each.'],
       ['Release notes', 'Engineering', 'Explain what changed and how to upgrade.'],
@@ -40,6 +46,11 @@ const samples = {
     sample: 'Mia will send the budget by Friday. We still need a reviewer.',
   },
   zh: {
+    codex: {
+      title: '导出功能测试',
+      prompt: '给导出功能补测试，覆盖空表、中文文件名和同名文件。',
+      query: '中文文件名',
+    },
     examples: [
       ['访谈要点', '研究', '从访谈记录里找出三个主题，每个主题引用一句原话。'],
       ['更新说明', '开发', '列出这次更新的变化，说明如何升级。'],
@@ -57,6 +68,45 @@ const samples = {
     query: '变成待办',
     sample: '小夏会在周五前发出预算表，审核人还没定。',
   },
+}
+
+async function captureCodex(lang, page, quick, frame) {
+  const { title, prompt, query } = samples[lang].codex
+  const readme = fs.readFileSync(path.join(root, lang === 'zh' ? 'README.zh-CN.md' : 'README.md'), 'utf8')
+  assert(readme.includes('> ' + prompt) && readme.includes(query))
+  await page.evaluate(() => acorn.showQuick())
+  const input = quick.locator('textarea')
+  await input.focus()
+  assert.equal(await input.inputValue(), '')
+  await frame('01-empty', input, quick)
+  // One renderer-only insertion models a paste without reading or writing the system clipboard.
+  await quick.keyboard.insertText(prompt)
+  assert.equal(await input.inputValue(), prompt)
+  await frame('02-pasted', input, quick)
+  await input.press('Control+Enter')
+  const content = page.locator('.template p')
+  await content.filter({ hasText: prompt }).waitFor()
+  await page.locator(lang === 'zh' ? 'button[title="编辑"]' : 'button[title="Edit"]').click()
+  await page.locator('dialog input[data-start]').fill(title)
+  await page.locator('dialog footer .primary').click()
+  await page.getByRole('heading', { name: title, exact: true }).waitFor()
+  const inbox = page.locator('.tree button').filter({ hasText: lang === 'zh' ? '收件箱' : 'Inbox' })
+  await inbox.click()
+  assert.equal(await content.textContent(), prompt)
+  assert((await page.locator('.result').count()) > 1)
+  const search = page.locator('.search input')
+  await frame('03-saved', search)
+  await inbox.press('Control+k')
+  assert(await search.evaluate((el) => document.activeElement === el))
+  await search.fill(query)
+  await page.locator('.result.active mark').waitFor()
+  assert.equal(await page.locator('.template mark').textContent(), query)
+  const copy = page.locator('[data-testid=copy]')
+  await frame('04-search', copy)
+  await copy.click()
+  await page.getByRole('button', { name: lang === 'zh' ? '已复制' : 'Copied', exact: true }).waitFor()
+  await frame('05-copied', copy)
+  return { prompt, query }
 }
 
 async function capture(lang) {
@@ -115,6 +165,12 @@ async function capture(lang) {
     }
     const page = await windows('/index.html')
     const quick = await windows('?quick=1')
+    if (codex) {
+      // Simulate shortcut availability on the isolated desktop. Open Quick capture via IPC only.
+      await app.evaluate(({ globalShortcut }) => {
+        globalShortcut.isRegistered = (key) => key === 'Ctrl+Alt+Space'
+      })
+    }
     const faults = []
     for (const w of [page, quick]) {
       w.setDefaultTimeout(7500)
@@ -126,18 +182,25 @@ async function capture(lang) {
         .find((w) => w.webContents.getURL().endsWith('/index.html'))
         .setContentSize(1280, 810)
     })
+    const initialShortcut = codex ? 'Ctrl+Alt+Space' : 'Ctrl+Alt+N'
     const initial = await page.evaluate(
-      async ({ lang, examples }) => {
-        const prefs = await acorn.configure({ lang, shortcut: 'Ctrl+Alt+N' })
+      async ({ lang, examples, shortcut }) => {
+        const prefs = await acorn.configure({ lang, shortcut })
         for (const [title, group, body, starred = false] of examples) {
           const entry = await acorn.create(body)
           await acorn.update(entry.id, { title, group, starred })
         }
         return prefs
       },
-      { lang, examples: data.examples }
+      {
+        lang,
+        examples: codex
+          ? data.examples.map(([title, , body, starred]) => [title, '', body, Boolean(starred)])
+          : data.examples,
+        shortcut: initialShortcut,
+      }
     )
-    assert(initial.shortcutActive && initial.shortcut === 'Ctrl+Alt+N')
+    assert(initial.shortcutActive && initial.shortcut === initialShortcut)
     await page.reload()
     await page.locator('article h1').waitFor()
     assert.equal(await page.locator('.result .starred').count(), 1)
@@ -146,7 +209,7 @@ async function capture(lang) {
     const targets = {}
     const frame = async (name, target, w = page, focus) => {
       const session = w === page ? mainSession : quickSession
-      const [width, height] = w === page ? [1280, 810] : [600, 300]
+      const [width, height] = w === quick ? [600, 300] : codex ? [1216, 540] : [1280, 810]
       await session.send('Emulation.setDeviceMetricsOverride', {
         width,
         height,
@@ -178,6 +241,21 @@ async function capture(lang) {
       )
       fs.writeFileSync(path.join(dir, name + '.png'), png)
       console.log(lang, name)
+    }
+    const finish = async (count, copied) => {
+      assert.deepEqual(await app.evaluate(() => global.demo), {
+        lookups: count,
+        rewrites: count,
+        unexpected: 0,
+        copied,
+      })
+      assert.deepEqual(faults, [])
+      fs.writeFileSync(path.join(dir, 'targets.json'), JSON.stringify(targets, null, 2) + '\n')
+    }
+    if (codex) {
+      Object.assign(targets, await captureCodex(lang, page, quick, frame))
+      await finish(0, targets.prompt)
+      return
     }
     const ctl = (selector) => page.locator(selector)
     const settings = ctl('.utilities button').last()
@@ -257,14 +335,7 @@ async function capture(lang) {
     await copy.click()
     await page.getByRole('button', { name: lang === 'zh' ? '已复制' : 'Copied', exact: true }).waitFor()
     await frame('15-copied', copy)
-    assert.deepEqual(await app.evaluate(() => global.demo), {
-      lookups: 1,
-      rewrites: 1,
-      unexpected: 0,
-      copied: data.template.replace(/{{[^}]+}}/, data.sample),
-    })
-    assert.deepEqual(faults, [])
-    fs.writeFileSync(path.join(dir, 'targets.json'), JSON.stringify(targets, null, 2) + '\n')
+    await finish(1, data.template.replace(/{{[^}]+}}/, data.sample))
   } finally {
     await app.close()
   }

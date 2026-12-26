@@ -34,6 +34,15 @@ node scripts/showcase.cjs
 
 The first script uses a fresh profile for each language. It records window images and control positions in `work/demo/` using fictional notes, an in-memory model list and reply, and a clipboard substitute. The second script adds captions and pointer cues to those images using a headless canvas. It writes the silent MP4s and looping GIFs to `release/` and updates the GIFs and reduced-motion stills in `docs/media/`. Review both languages before publishing.
 
+To rebuild just the Codex GIFs and their still images, pass `--codex` to both commands.
+
+```powershell
+node scripts/capture-demo.cjs .\release\unpacked\PromptAcorn.exe --codex
+node scripts/showcase.cjs --codex
+```
+
+This mode draws a labelled Codex input using the example from each README. It opens Quick capture through the app API, simulates shortcut availability and inserts the sample without accessing the system clipboard. The capture test checks the search highlight and copied text against the example. No Codex account is needed.
+
 For the shortcut callback benchmark install Python 3 and run `python scripts/hotkey.py`. It uses a separate Windows desktop. The harness measures application response time with prepared text. See [the limitations](hotkey.md).
 
 ## Create a Windows ZIP

@@ -39,6 +39,15 @@ While you’re tracking down an export bug, Codex completes a prompt you’d lik
 
 > Add export tests for empty tables, Chinese filenames and duplicate filenames.
 
+<a href="docs/media/codex.gif">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/codex.png">
+    <img src="docs/media/codex.gif" width="1008" alt="Cut the completed prompt from Codex, paste it into Quick capture, save it to Inbox, then search for Chinese filenames and paste the prompt back into Codex.">
+  </picture>
+</a>
+
+*This 16-second GIF pairs an illustrated Codex input with real PromptAcorn v1.0.2 screens. It shows the default Quick capture shortcut. If you changed it in Settings, use your own shortcut.*
+
 1. **Cut the prompt.** Accept the completion, then press `Ctrl + A` in the Codex input box to select the full prompt and `Ctrl + X` to cut it.
 2. **Save it to Inbox.** With PromptAcorn running, press `Ctrl + Alt + Space` to open **Quick capture**, `Ctrl + V` to paste and `Ctrl + Enter` to save.
 3. **Pick it up after the fix.** Open **Inbox** in PromptAcorn, press `Ctrl + K` and search for `Chinese filenames`. Select the result, click **Copy prompt** and paste it back into Codex.

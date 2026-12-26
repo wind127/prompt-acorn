@@ -39,6 +39,15 @@
 
 > 给导出功能补测试，覆盖空表、中文文件名和同名文件。
 
+<a href="docs/media/codex-zh-CN.gif">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/codex-zh-CN.png">
+    <img src="docs/media/codex-zh-CN.gif" width="1008" alt="剪切 Codex 补全的提示词，粘贴到橡果签「随手记」并保存。稍后搜「中文文件名」，复制提示词并粘回 Codex。">
+  </picture>
+</a>
+
+*这段 16 秒的动图使用 Codex 输入框示意图和橡果签 v1.0.2 实际界面。演示用的是「随手记」默认快捷键，改过的话请用自己设置的组合键。*
+
 1. **先剪切。** 接受补全后，在 Codex 输入框里按 `Ctrl + A` 全选，再按 `Ctrl + X` 剪切。
 2. **存入收件箱。** 橡果签运行时，按 `Ctrl + Alt + Space` 打开「随手记」，按 `Ctrl + V` 粘贴，再按 `Ctrl + Enter` 保存。
 3. **修好后再用。** 打开橡果签的「收件箱」，按 `Ctrl + K` 搜「中文文件名」。选中这条记录，点「复制提示词」，再粘回 Codex 输入框。

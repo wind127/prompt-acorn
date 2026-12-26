@@ -180,7 +180,33 @@ function encoder(file, rate, options) {
   }
 }
 
-async function render(page, lang) {
+function gifEncoder(file, rate, size) {
+  return encoder(file, rate, [
+    '-filter_complex',
+    'scale=' +
+      size +
+      ':flags=lanczos,split[x][y];[x]palettegen=stats_mode=diff[p];[y][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle',
+    '-loop',
+    '0',
+  ])
+}
+
+async function render(page, lang, codex) {
+  const logo = fs
+    .readFileSync('src/ui/parts.tsx', 'utf8')
+    .match(/<svg width="36"[\s\S]+?<\/svg>/)[0]
+    .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
+    .replaceAll('strokeWidth', 'stroke-width')
+    .replaceAll('strokeLinecap', 'stroke-linecap')
+  const theme = {
+    lang,
+    logo,
+    version: require('../package.json').version,
+    font: base64(
+      require.resolve('@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2')
+    ),
+  }
+  if (codex) return require('./codex-gif.cjs')(page, theme, gifEncoder)
   const dir = path.join('work', 'demo', lang)
   const targets = JSON.parse(fs.readFileSync(path.join(dir, 'targets.json')))
   const suffix = lang === 'en' ? '' : '-zh-CN'
@@ -192,21 +218,7 @@ async function render(page, lang) {
     box: targets[name],
     png: base64(path.join(dir, name + '.png')),
   }))
-  const logo = fs
-    .readFileSync('src/ui/parts.tsx', 'utf8')
-    .match(/<svg width="36"[\s\S]+?<\/svg>/)[0]
-    .replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ')
-    .replaceAll('strokeWidth', 'stroke-width')
-    .replaceAll('strokeLinecap', 'stroke-linecap')
-  await page.evaluate(compose, {
-    frames,
-    lang,
-    logo,
-    version: require('../package.json').version,
-    font: base64(
-      require.resolve('@fontsource-variable/nunito-sans/files/nunito-sans-latin-wght-normal.woff2')
-    ),
-  })
+  await page.evaluate(compose, { ...theme, frames })
   const movie = encoder('release/PromptAcorn-demo' + suffix + '.mp4', fps, [
     '-c:v',
     'libx264',
@@ -222,12 +234,7 @@ async function render(page, lang) {
     '+faststart',
   ])
   const gifFile = 'docs/media/demo' + suffix + '.gif'
-  const gif = encoder(gifFile, gifFps, [
-    '-filter_complex',
-    'scale=1008:720:flags=lanczos,split[x][y];[x]palettegen=stats_mode=diff[p];[y][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle',
-    '-loop',
-    '0',
-  ])
+  const gif = gifEncoder(gifFile, gifFps, '1008:720')
   try {
     for (const [index, { name, duration, box }] of frames.entries()) {
       const still = Buffer.from(await page.evaluate((i) => window.layout(i), index), 'base64')
@@ -265,7 +272,7 @@ async function main() {
     for (const lang of ['en', 'zh']) {
       const page = await browser.newPage()
       await page.route('**/*', (route) => route.abort())
-      await render(page, lang)
+      await render(page, lang, process.argv.includes('--codex'))
       await page.close()
     }
   } finally {
