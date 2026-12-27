@@ -1,16 +1,10 @@
 # <img src="assets/icon.png" width="40" alt=""> PromptAcorn
 
-**You remember “don’t guess the owner.” Where did you save that prompt?**
+**English** · [简体中文](README.zh-CN.md) · [Quick start](#install-with-one-prompt) · [26-second demo](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo.mp4)
 
-For writers, developers and researchers who lose good prompts in old chats. Press **Ctrl + Alt + Space** from any app to jot down half a thought or [save a prompt Codex just completed](#save-a-codex-completion-for-later). Even after a rewrite, your first words still find the version you kept.
+**You remember “don’t guess the owner.” That’s enough to find the prompt.**
 
-**[Download Windows x64 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
-
-[Install with one prompt](#install-with-one-prompt) · [26-second silent demo (v1.0.2)](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo.mp4) · **English** · [简体中文](README.zh-CN.md)
-
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
-
-[Verify the single EXE](INSTALL.md#run-the-single-exe), then double-click it. It unpacks automatically in a temporary folder. No installation or administrator access required. To upgrade, quit the old copy from the tray first.
+Writing meeting notes or code on Windows? Press **Ctrl + Alt + Space** to save a rough prompt from any app. PromptAcorn keeps your original wording searchable in a local library, even after you rewrite the prompt.
 
 <a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo.mp4">
   <picture>
@@ -19,19 +13,21 @@ For writers, developers and researchers who lose good prompts in old chats. Pres
   </picture>
 </a>
 
-In [Settings](docs/media/settings.png), pick a shortcut and select Ollama. PromptAcorn fills in the address. Click **Load models**, choose a model and save. Then use **Quick capture** to save a prompt you can reuse at your next meeting.
-
 *Click the GIF for the v1.0.2 video. This scripted demo uses fictional notes, a simulated model list and simulated replies. [See the real model evaluation](docs/ai.md).*
 
 ## Install with one prompt
 
-For a ZIP installation, paste this into a local AI assistant that can run commands on your Windows PC.
+Windows x64. Paste this into a local assistant with PowerShell access to install the portable ZIP. Both builds are unsigned.
 
 ```text
-Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md and keep my data.
+Follow https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md to verify and install the ZIP, keep my data and check that PromptAcorn opens.
 ```
 
-Both builds are unsigned and share the same local library. [Install the ZIP manually or offline](INSTALL.md#manual-or-offline-install). No account, developer tools or API key required to start.
+**[Download Windows x64 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
+
+**Prefer a single file?** [Check the EXE checksum](INSTALL.md#run-the-single-exe), then double-click it. Quit any older copy from the system tray first. Both builds use the same library. [Offline ZIP instructions](INSTALL.md#manual-or-offline-install).
+
+**Try it without an account or API key.** Press **Ctrl + Alt + Space**, save `don’t guess the owner`, then search for `owner` in the library. [Save a Codex completion the same way](#save-a-codex-completion-for-later).
 
 ## Save a Codex completion for later
 
@@ -64,6 +60,8 @@ Use the pencil to change the title, group and tags. A blank group returns an ite
 
 ## Optional AI
 
+In [Settings](docs/media/settings.png), pick a shortcut and select Ollama. PromptAcorn fills in the address. Click **Load models**, choose a model and save. Then use **Quick capture** to save a prompt you can reuse at your next meeting.
+
 In **Settings**, pick a global shortcut or choose **Custom** to build your own. Leave **AI service** set to **Off** to capture and search prompts offline.
 
 To use AI, choose a service. PromptAcorn fills in the address for each preset.
@@ -88,3 +86,5 @@ Click **Save settings** to apply your changes. Opening settings makes no network
 ## Evidence and source
 
 [Release checks](docs/verification.md) · [Search benchmark](docs/search.md) · [Shortcut timing](docs/hotkey.md) · [AI experiments](docs/ai.md) · [Build from source](docs/development.md) · [MIT license](LICENSE)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)

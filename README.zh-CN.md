@@ -1,16 +1,10 @@
 # <img src="assets/icon.png" width="40" alt=""> 橡果签 · PromptAcorn
 
-**你还记得「别猜负责人」这句话。那条提示词存哪儿了？**
+[English](README.md) · **简体中文** · [一句话安装](#一句话安装) · [26 秒演示](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo-zh-CN.mp4)
 
-写文章、写代码、做研究时，好用的提示词常常散落在旧对话里。按 **Ctrl + Alt + Space**，可以随手记下半句话，也可以[暂存 Codex 刚补全的提示词](#暂存-codex-补全的提示词)。哪怕后来换了标题、改了措辞，搜最初的原话，依然能找到你选定的版本。
+**只记得「别猜负责人」这几个字，也能找回整条提示词。**
 
-**[下载 Windows x64 单文件 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
-
-[一句话安装](#一句话安装) · [26 秒无声演示（v1.0.2）](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo-zh-CN.mp4) · [English](README.md) · **简体中文**
-
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
-
-[核对单文件 EXE 的校验值](INSTALL.md#直接运行单文件-exe)后，双击即可打开。程序会自动解压到临时目录，无需安装或管理员权限。升级前请先从托盘退出旧版。
+开会、写稿或写代码时，在 Windows 上按 **Ctrl + Alt + Space** 随手记下半句话。哪怕后来改过标题、重写过提示词，搜最初的原话也能从本地库找回选定的版本。
 
 <a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo-zh-CN.mp4">
   <picture>
@@ -19,19 +13,21 @@
   </picture>
 </a>
 
-在[设置](docs/media/settings-zh-CN.png)里选好快捷键，再选 Ollama，服务地址会自动填好。点「获取模型」，选好模型并保存。用「随手记」记下提示词，下次开会换份记录就能复用。
-
 *点击动图查看 v1.0.2 视频。演示由脚本操作，使用虚构的会议记录，模型列表和回复均为模拟内容。[查看真实模型评测](docs/ai.md)*
 
 ## 一句话安装
 
-若要安装 ZIP 版，把这句话复制给能在本机执行命令的 AI 助手。
+适用于 Windows x64。把下方一行发给能使用本机 PowerShell 的助手安装便携 ZIP 版。两个版本均未签名。
 
 ```text
-按 https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md 安装并打开橡果签，保留已有数据。
+请按 https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md 校验并安装 ZIP 版，保留已有数据，确认橡果签能打开。
 ```
 
-两个版本均未签名，共用同一个本地资料库。[查看 ZIP 手动安装与离线安装步骤](INSTALL.md#手动安装-zip-版)。记录提示词无需账号、开发环境或 API 密钥。
+**[下载 Windows x64 单文件 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
+
+**也可以直接运行单文件版。** [核对 EXE 的校验值](INSTALL.md#直接运行单文件-exe)后双击打开。升级前先从托盘退出旧版，两种版本共用一个资料库。[离线安装 ZIP 版](INSTALL.md#手动安装-zip-版)。
+
+**不用账号或密钥，先试一次。** 按 **Ctrl + Alt + Space**，保存「别猜负责人」，回到资料库搜索「负责人」。也可以[暂存 Codex 刚补全的提示词](#暂存-codex-补全的提示词)。
 
 ## 暂存 Codex 补全的提示词
 
@@ -64,6 +60,8 @@
 
 ## 需要 AI 时再连接
 
+在[设置](docs/media/settings-zh-CN.png)里选好快捷键，再选 Ollama，服务地址会自动填好。点「获取模型」，选好模型并保存。用「随手记」记下提示词，下次开会换份记录就能复用。
+
 在「设置」里可以直接选全局快捷键，也可以选「自定义」组合按键。只想记录和搜索提示词，保留「不使用 AI」即可。
 
 需要打磨提示词时，在「AI 服务」里选择服务，橡果签会自动填好预设地址。
@@ -86,3 +84,5 @@
 ## 评测与源码
 
 [安装与升级](INSTALL.md#安装橡果签) · [验收记录](docs/verification.md) · [检索评测](docs/search.md) · [快捷记录评测](docs/hotkey.md) · [AI 盲评](docs/ai.md) · [从源码构建](docs/development.md) · [MIT 许可](LICENSE)
+
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
