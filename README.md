@@ -23,11 +23,13 @@ Windows x64. Paste this into a local assistant with PowerShell access to install
 Follow https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md to verify and install the ZIP, keep my data and check that PromptAcorn opens.
 ```
 
-**[Download Windows x64 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
+**[Download Windows x64 EXE · v1.0.3](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe)** · [EXE SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe.sha256) · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64.zip) · [ZIP SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/SHA256SUMS.txt)
 
 **Prefer a single file?** [Check the EXE checksum](INSTALL.md#run-the-single-exe), then double-click it. Quit any older copy from the system tray first. Both builds use the same library. [Offline ZIP instructions](INSTALL.md#manual-or-offline-install).
 
 **Try it without an account or API key.** Press **Ctrl + Alt + Space**, save `don’t guess the owner`, then search for `owner` in the library. [Save a Codex completion the same way](#save-a-codex-completion-for-later).
+
+**Switch languages.** In **Settings → Language**, choose **English** or **简体中文** and click **Save settings**. The main window, Quick capture and tray menu switch immediately. Dates in version history follow the same setting. Switching keeps your drafts and any values you’ve entered for variables. PromptAcorn remembers your language after a restart.
 
 ## Save a Codex completion for later
 
@@ -87,4 +89,4 @@ Click **Save settings** to apply your changes. Opening settings makes no network
 
 [Release checks](docs/verification.md) · [Search benchmark](docs/search.md) · [Shortcut timing](docs/hotkey.md) · [AI experiments](docs/ai.md) · [Build from source](docs/development.md) · [MIT license](LICENSE)
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.3-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.3) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)

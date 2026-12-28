@@ -23,9 +23,11 @@ npx tsx eval/ai-audit.ts
 
 The smoke test launches two real Electron windows, with a temporary SQLite database, a local HTTP fixture and a clipboard substitute. It exercises the desktop from first capture through restart in another language. It saves captures in `work/`.
 
+The [language checks](../scripts/language.cjs) switch between English and Simplified Chinese in both directions without reloading either window. They check open drafts, settings errors, history dates, notifications, tray labels and file dialog titles. The English checks also scan labels, tooltips and placeholders for untranslated Chinese. `npm test` covers rejected settings changes and the language shown when startup fails.
+
 ## Rebuild the v1.0.2 walkthroughs
 
-Extract the Windows x64 ZIP into an empty directory. Run the following from the repository root in a separate Windows test session with Microsoft Edge installed. Pass the path to the unpacked app. The capture script opens real windows and needs the demo shortcuts to be available.
+Extract the [v1.0.2 Windows x64 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) into an empty directory. The capture script checks that version to reproduce the published demo. Run the following from the repository root in a separate Windows test session with Microsoft Edge installed. Pass the path to the unpacked app. The capture script opens real windows and needs the demo shortcuts to be available.
 
 ```powershell
 node scripts/capture-demo.cjs .\release\unpacked\PromptAcorn.exe

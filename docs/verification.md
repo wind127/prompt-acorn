@@ -15,6 +15,14 @@ Tested on 21 December 2026 on Windows 11 x64 build 22631, Ryzen 5 4600H, Node 22
 
 ## Single-file Windows EXE
 
+### v1.0.3 language switching
+
+On 28 December 2026, all 43 automated tests passed. The [language checks](../scripts/language.cjs) ran on the installed ZIP and the runtime extracted by the [single EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe). Both switched between English and Simplified Chinese without reloading the windows. The checks covered unsaved drafts, variable values, comparison inputs, tray labels, history dates, notifications and failed settings saves.
+
+All 185 extracted files matched the ZIP by SHA-256. The [isolated launcher test](../scripts/verify-single.py) confirmed that a second launch restored the same hidden window and that records and revisions survived a restart. Both temporary runtimes were removed. The ZIP was installed and reinstalled with `-NoLaunch` because another copy was running. The tests opened the installed executable separately on a private desktop.
+
+### v1.0.2
+
 The [v1.0.2 single EXE](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe) passed the [isolated Windows test](../scripts/verify-single.py). All 184 extracted files matched the v1.0.2 ZIP by SHA-256. Launching the EXE again restored the hidden window. The test records and revision history survived a restart, and the launcher removed both temporary runtimes.
 
 ### Historical startup comparison (v1.0.0)
@@ -54,4 +62,4 @@ The shortcut tests used the registered callback and a separate window in the sam
 
 The installation check used a clean directory and a clean profile on an existing Windows installation. It confirmed the window, wrote synthetic data through the packaged library, closed the window and terminated only the isolated test job before reinstalling. The first release has no previous public version to upgrade from. The two install prompts refer to the same installer. No independent third-party assistant was tested.
 
-All Windows builds are unsigned. For v1.0.2, check the [EXE checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) or the [ZIP manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt) before use. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.
+All Windows builds are unsigned. For v1.0.3, check the [EXE checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe.sha256) or the [ZIP manifest](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/SHA256SUMS.txt) before use. Checksums establish that a file matches the published bytes. They cannot establish publisher identity.

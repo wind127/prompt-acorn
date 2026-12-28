@@ -9,6 +9,25 @@ export function useT() {
   const lang = useContext(Language)
   return (en: string, zh: string) => (lang === 'zh' ? zh : en)
 }
+// Translate notifications at display time. An error from IPC is already localized
+// and belongs only to the language in which the operation was started.
+export function useNotice(duration?: number) {
+  const lang = useContext(Language)
+  const [notice, set] = useState<Partial<Record<Settings['lang'], string>>>()
+  const text = notice?.[lang]
+  useEffect(() => {
+    if (notice && !text) set(undefined)
+  }, [notice, text])
+  useEffect(() => {
+    if (!duration || !notice) return
+    const timer = setTimeout(() => set(undefined), duration)
+    return () => clearTimeout(timer)
+  }, [notice, duration])
+  function notify(en: string, zh?: string) {
+    set(!en ? undefined : zh === undefined ? { [lang]: en } : { en, zh })
+  }
+  return [text ?? '', notify] as const
+}
 export const message = (e: unknown) =>
   e instanceof Error ? e.message.replace(/^Error invoking remote method '[^']+': (Error: )?/, '') : String(e)
 export function keys(s: string) {
@@ -83,7 +102,7 @@ export function Quick({ s }: { s: Settings }) {
     ref = useRef<HTMLTextAreaElement>(null)
   const [text, set] = useState(''),
     [saving, setSaving] = useState(false),
-    [error, fail] = useState('')
+    [error, fail] = useNotice()
   useEffect(
     () =>
       api.onShowQuick(() => {

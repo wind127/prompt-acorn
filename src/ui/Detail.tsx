@@ -34,7 +34,7 @@ export function Detail({
   remove: () => Promise<void>
   groups: string[]
   refine: () => void
-  notify: (s: string) => void
+  notify: (en: string, zh?: string) => void
 }) {
   const t = useT()
   const [dialog, open] = useState(''),
@@ -60,7 +60,7 @@ export function Detail({
     try {
       await api.copy(text)
       if (rawTemplate) {
-        notify(t('Template copied with placeholders', '已复制含变量的模板'))
+        notify('Template copied with placeholders', '已复制含变量的模板')
         return
       }
       copy(true)
@@ -279,7 +279,7 @@ export function Detail({
               <div className="rev" key={i}>
                 <header>
                   <b>v{v.versions.length + 1 - i}</b>
-                  <small>{new Date(rev.at).toLocaleString()}</small>
+                  <small>{new Date(rev.at).toLocaleString(t('en-US', 'zh-CN'))}</small>
                   {i ? (
                     <button onClick={() => save({ body: rev.body })}>
                       <RotateCcw />

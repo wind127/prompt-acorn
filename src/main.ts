@@ -8,6 +8,7 @@ import { ask, listModels, type AIRequest } from './ai'
 import { rememberFocus } from './focus'
 import { Library } from './library'
 import { Preferences, writeAtomic, type Vault } from './settings'
+import { appTitle, startupLanguage } from './language'
 
 const name = 'PromptAcorn'
 app.setName(name)
@@ -15,9 +16,16 @@ app.setAppUserModelId('io.github.wind127.PromptAcorn')
 const home = process.env.PROMPTACORN_HOME
   ? resolve(process.env.PROMPTACORN_HOME)
   : join(app.getPath('appData'), name)
-mkdirSync(home, { recursive: true, mode: 0o700 })
-app.setPath('userData', home)
-app.setPath('sessionData', home)
+function prepareHome() {
+  try {
+    mkdirSync(home, { recursive: true, mode: 0o700 })
+    app.setPath('userData', home)
+    app.setPath('sessionData', home)
+    return true
+  } catch {
+    return false
+  }
+}
 const base = 'acorn://app/index.html'
 const quickUrl = base + '?quick=1'
 const icon = join(app.getAppPath(), 'assets', 'icon.png')
@@ -93,7 +101,7 @@ function windowFor(capture: boolean) {
     } : {
       width: 1320, height: 840, minWidth: 960, minHeight: 650
     }),
-    title: name, icon, show: false, backgroundColor: '#fbfaf5',
+    title: appTitle(prefs.lang), icon, show: false, backgroundColor: '#fbfaf5',
     webPreferences: {
       preload: join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true,
       nodeIntegration: false, webSecurity: true, webviewTag: false, spellcheck: false
@@ -153,7 +161,7 @@ function bind(key: string) {
 function trayMenu() {
   if (!tray) return
   const zh = prefs.lang === 'zh'
-  tray.setToolTip(name)
+  tray.setToolTip(appTitle(prefs.lang))
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: zh ? '打开橡果签' : 'Open PromptAcorn', click: openMain },
     { label: zh ? '快速记录' : 'Quick capture', click: () => { void showQuick() } },
@@ -287,7 +295,7 @@ async function start() {
   installProtocol()
   Menu.setApplicationMenu(null)
   library = new Library(join(home, 'library.sqlite'))
-  prefs = new Preferences(prefsPath, vault, app.getLocale().toLowerCase().startsWith('zh') ? 'zh' : 'en')
+  prefs = new Preferences(prefsPath, vault, startupLanguage(app.getLocale()))
   await prefs.load()
   main = windowFor(false)
   quick = windowFor(true)
@@ -306,7 +314,18 @@ async function start() {
   openMain()
 }
 
-if (!app.requestSingleInstanceLock()) {
+function startupFailed() {
+  const lang = prefs?.lang ?? startupLanguage(app.getLocale(), () => readFileSync(prefsPath, 'utf8'))
+  dialog.showErrorBox(appTitle(lang), lang === 'zh'
+    ? '无法打开橡果签。请检查程序文件和数据目录权限。'
+    : 'Cannot open PromptAcorn. Check the installation and data directory permissions.')
+  app.quit()
+}
+
+if (!prepareHome()) {
+  // Electron exposes the system locale only after it is ready.
+  app.whenReady().then(startupFailed)
+} else if (!app.requestSingleInstanceLock()) {
   app.quit()
 } else {
   app.on('second-instance', () => { if (main) openMain() })
@@ -318,10 +337,5 @@ if (!app.requestSingleInstanceLock()) {
     tray?.destroy()
     library?.close()
   })
-  app.whenReady().then(start).catch(() => {
-    dialog.showErrorBox(name, app.getLocale().startsWith('zh')
-      ? '无法打开橡果签。请检查程序文件和数据目录权限。'
-      : 'Cannot open PromptAcorn. Check the installation and data directory permissions.')
-    app.quit()
-  })
+  app.whenReady().then(start).catch(startupFailed)
 }

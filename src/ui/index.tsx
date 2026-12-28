@@ -20,7 +20,8 @@ import {
   SearchX,
 } from 'lucide-react'
 import type { Entry, Settings, Hit, EntryPatch } from '../contract'
-import { keys, api, message, Language, useT, Quick, Acorn, Mascot, Modal } from './parts'
+import { appTitle } from '../language'
+import { keys, api, message, Language, useT, useNotice, Quick, Acorn, Mascot, Modal } from './parts'
 import { Preferences } from './Preferences'
 import { Studio } from './Studio'
 import { Detail, Mark } from './Detail'
@@ -41,8 +42,10 @@ function App() {
     if (isQuick) return api.onRefresh(load)
   }, [])
   useEffect(() => {
-    document.documentElement.lang = s?.lang === 'zh' ? 'zh-CN' : 'en'
-  }, [s])
+    if (!s) return
+    document.documentElement.lang = s.lang === 'zh' ? 'zh-CN' : 'en'
+    document.title = appTitle(s.lang)
+  }, [s?.lang])
   if (!s) return error ? <div role="alert">{error}</div> : null
   return (
     <Language.Provider value={s.lang}>
@@ -63,11 +66,12 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
     [v, view] = useState<Entry>()
   const [prefs, setup] = useState(false),
     [modal, open] = useState(''),
-    [toast, tell] = useState('')
+    [toast, tell] = useNotice(3200)
   const [ver, refresh] = useState(0),
     [limit, more] = useState(60),
     [started, ready] = useState(false)
-  const [error, fail] = useState(''),
+  const [error, fail] = useNotice(),
+    [backupError, failBackup] = useState(''),
     [pending, wait] = useState(false)
   const update = () => refresh((n) => n + 1)
   useEffect(
@@ -76,10 +80,8 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
         const writing = document.querySelector<HTMLTextAreaElement>('.sheet textarea')?.value
         if (writing) {
           tell(
-            t(
-              'Saved to inbox. Finish this draft to see both.',
-              '已放入收件箱。保存当前草稿后即可看到两条记录。'
-            )
+            'Saved to inbox. Finish this draft to see both.',
+            '已放入收件箱。保存当前草稿后即可看到两条记录。'
           )
           return
         }
@@ -180,12 +182,6 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
     list.current?.scrollTo(0, 0)
   }, [q, filter])
   useEffect(() => {
-    if (toast) {
-      const timer = setTimeout(() => tell(''), 3200)
-      return () => clearTimeout(timer)
-    }
-  }, [toast])
-  useEffect(() => {
     function key(e: KeyboardEvent) {
       if (e.isComposing || document.querySelector('dialog[open]')) return
       if (e.ctrlKey && e.key.toLowerCase() === 'k') {
@@ -239,22 +235,22 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
   const quick = () => api.showQuick().catch((e) => tell(message(e)))
   async function backup(type: 'json' | 'md' | 'import') {
     wait(true)
-    fail('')
+    failBackup('')
     try {
       if (type === 'import') {
         const count = await api.importBackup()
         if (count !== null) {
           jump('all')
           update()
-          tell(t('Added ' + count + ' prompts', '已导入 ' + count + ' 条提示词'))
+          tell('Added ' + count + ' prompts', '已导入 ' + count + ' 条提示词')
           open('')
         }
       } else if (await api.exportBackup(type)) {
-        tell(t('Export complete', '导出成功'))
+        tell('Export complete', '导出成功')
         open('')
       }
     } catch (e) {
-      fail(message(e))
+      failBackup(message(e))
     } finally {
       wait(false)
     }
@@ -331,7 +327,7 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
           <button
             onClick={() => {
               open('data')
-              fail('')
+              failBackup('')
             }}
           >
             <DatabaseBackup />
@@ -471,7 +467,7 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
                 await api.remove(v.id)
                 jump('all')
                 update()
-                tell(t('Prompt deleted', '已删除'))
+                tell('Prompt deleted', '已删除')
               }}
               refine={() => open('studio')}
             />
@@ -510,7 +506,7 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
                 '跳过相同条目，冲突条目分别保留。'
               )}
             </small>
-            {error && <div role="alert">{error}</div>}
+            {backupError && <div role="alert">{backupError}</div>}
           </section>
         </Modal>
       )}
@@ -522,7 +518,7 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
           adopt={async (body) => {
             await act({ body })
             open('')
-            tell(t('New version saved', '已采用新版本'))
+            tell('New version saved', '已采用新版本')
           }}
           configure={() => setup(true)}
         />
@@ -545,7 +541,7 @@ function Library({ s, settings }: { s: Settings; settings: (s: Settings) => void
 function Welcome({ s, add }: { s: Settings; add: (text: string) => Promise<void> }) {
   const t = useT(),
     [text, set] = useState(''),
-    [error, fail] = useState(''),
+    [error, fail] = useNotice(),
     [busy, wait] = useState(false)
   const save = async () => {
     if (!text.trim() || busy) return

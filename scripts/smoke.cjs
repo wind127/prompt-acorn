@@ -5,7 +5,9 @@ const assert = require('node:assert/strict')
 const path = require('node:path')
 const fs = require('node:fs')
 const http = require('node:http')
+const { randomUUID } = require('node:crypto')
 const { once } = require('node:events')
+const { checkLanguages } = require('./language.cjs')
 const root = path.join(__dirname, '..')
 const work = path.join(root, 'work')
 fs.mkdirSync(work, { recursive: true })
@@ -16,6 +18,7 @@ delete environment.ELECTRON_RUN_AS_NODE
 let app, page
 const faults = []
 const asks = []
+const testKey = randomUUID()
 let lookups = 0
 const note = 'Turn meeting notes into tasks. Don’t guess the owner.'
 const template =
@@ -27,7 +30,7 @@ const server = http.createServer(async (req, res) => {
   for await (const part of req) body += part
   if (req.method === 'GET' && req.url === '/v1/models') {
     assert.equal(body, '')
-    assert.equal(req.headers.authorization, 'Bearer synthetic-credential')
+    assert.equal(req.headers.authorization, `Bearer ${testKey}`)
     lookups++
     res.setHeader('Content-Type', 'application/json')
     res.end(JSON.stringify({ data: [{ id: 'demo-fixture' }] }))
@@ -97,7 +100,7 @@ async function scenario() {
   await ctl('.sheet textarea').fill(
     'Summarize {{article}} in three short paragraphs. Preserve dates and quotes.'
   )
-  await ctl('.sheet textarea').press('Control+Enter')
+  await checkLanguages(app, page)
   await ctl('.result').first().waitFor()
   await page.evaluate(async () => {
     const examples = [
@@ -183,7 +186,7 @@ async function scenario() {
   await service.selectOption('custom')
   assert.equal(await form.getByLabel('API key').inputValue(), '')
   await form.getByLabel('API base URL').fill('http://127.0.0.1:' + server.address().port + '/v1')
-  await form.getByLabel('API key').fill('synthetic-credential')
+  await form.getByLabel('API key').fill(testKey)
   assert.equal(lookups, 0)
   await click('Load models')
   await form.locator('select#model').waitFor()
@@ -242,7 +245,7 @@ async function scenario() {
     { id: saved.id, template }
   )
   for (const file of ['preferences.json', 'export.json', 'export.md']) {
-    assert.ok(!fs.readFileSync(path.join(home, file), 'utf8').includes('synthetic-credential'))
+    assert.ok(!fs.readFileSync(path.join(home, file), 'utf8').includes(testKey))
   }
   await app.close()
   app = null

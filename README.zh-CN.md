@@ -23,11 +23,13 @@
 请按 https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md 校验并安装 ZIP 版，保留已有数据，确认橡果签能打开。
 ```
 
-**[下载 Windows x64 单文件 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
+**[下载 Windows x64 单文件 EXE · v1.0.3](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe)** · [EXE 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe.sha256) · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64.zip) · [ZIP 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/SHA256SUMS.txt)
 
 **也可以直接运行单文件版。** [核对 EXE 的校验值](INSTALL.md#直接运行单文件-exe)后双击打开。升级前先从托盘退出旧版，两种版本共用一个资料库。[离线安装 ZIP 版](INSTALL.md#手动安装-zip-版)。
 
 **不用账号或密钥，先试一次。** 按 **Ctrl + Alt + Space**，保存「别猜负责人」，回到资料库搜索「负责人」。也可以[暂存 Codex 刚补全的提示词](#暂存-codex-补全的提示词)。
+
+**切换界面语言。** 在「设置 → 语言」里选「简体中文」或「English」，点「保存设置」。主窗口、「随手记」和托盘菜单会立即切换，版本历史里的日期格式也会跟着变。切换时，写到一半的草稿和已填的变量值都会保留。下次打开橡果签，界面会沿用你选的语言。
 
 ## 暂存 Codex 补全的提示词
 
@@ -79,10 +81,10 @@
 - 记录、编辑、搜索、历史版本和复制均可离线使用。应用不监听剪贴板。关闭主窗口后可继续使用快捷键，彻底退出请在系统托盘选择「退出」。
 - 提示词以可读取的 SQLite 数据保存在 `%APPDATA%\PromptAcorn`。模型设置使用 Electron 调用 Windows 的加密存储。请妥善保管系统账号和备份。
 - 「导入与导出」提供完整 JSON 备份和方便阅读的 Markdown，两者都不含 AI 设置。JSON 导入上限为 256 MiB，跳过相同条目，冲突条目分别保留。更大的资料库请退出程序后备份整个数据目录。升级时先退出旧版，再打开新版 EXE 或将新版 ZIP 解压到新目录。
-- 当前验证平台为 Windows x64，暂不提供云同步。可在「设置」中切换中英文界面。
+- 当前验证平台为 Windows x64，暂不提供云同步。
 
 ## 评测与源码
 
 [安装与升级](INSTALL.md#安装橡果签) · [验收记录](docs/verification.md) · [检索评测](docs/search.md) · [快捷记录评测](docs/hotkey.md) · [AI 盲评](docs/ai.md) · [从源码构建](docs/development.md) · [MIT 许可](LICENSE)
 
-![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.2-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)
+![privacy](https://img.shields.io/badge/privacy-local--first-007f72?style=flat-square) ![platform](https://img.shields.io/badge/platform-Windows%20x64%20%7C%20SQLite-3265bc?style=flat-square) [![release](https://img.shields.io/badge/release-v1.0.3-2b7a4b?style=flat-square)](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.3) [![license](https://img.shields.io/badge/license-MIT-536579?style=flat-square)](LICENSE)

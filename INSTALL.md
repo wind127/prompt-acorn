@@ -1,17 +1,17 @@
 # Install PromptAcorn
 
-**[Download Windows x64 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
+**[Download Windows x64 EXE · v1.0.3](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe)** · [EXE SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe.sha256) · [Portable ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64.zip) · [ZIP SHA-256](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/SHA256SUMS.txt)
 
-[Install the ZIP with one prompt](#install-the-zip-with-one-prompt) · [Manual or offline install](#manual-or-offline-install) · [简体中文](#安装橡果签) · [Release notes](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2)
+[Install the ZIP with one prompt](#install-the-zip-with-one-prompt) · [Manual or offline install](#manual-or-offline-install) · [简体中文](#安装橡果签) · [Release notes](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.3)
 
 Both builds are unsigned and share your library in `%APPDATA%\PromptAcorn`. No administrator access, developer tools or AI key required to save a prompt.
 
 ## Run the single EXE
 
-Download the EXE and open its [SHA-256 checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256). Compare all 64 characters with the PowerShell output below. Stop if they differ. Keep Windows protections enabled.
+Download the EXE and open its [SHA-256 checksum](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe.sha256). Compare all 64 characters with the PowerShell output below. Stop if they differ. Keep Windows protections enabled.
 
 ```powershell
-Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.2-win-x64-fast.exe" -Algorithm SHA256
+Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.3-win-x64-fast.exe" -Algorithm SHA256
 ```
 
 Before upgrading or switching builds, choose **Quit** in the tray. Closing the window only hides the app. After verification, double-click the EXE. It unpacks automatically in a temporary folder that needs about 400 MB of free space. Quitting the app releases those files.
@@ -37,36 +37,36 @@ Install and open PromptAcorn using https://github.com/wind127/prompt-acorn/blob/
 
 ## Manual or offline install
 
-Download `PromptAcorn-v1.0.2-win-x64.zip` and `SHA256SUMS.txt` from the [same release](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2). Use the actual version in the commands below.
+Download `PromptAcorn-v1.0.3-win-x64.zip` and `SHA256SUMS.txt` from the [same release](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.3). Use the actual version in the commands below.
 
 The installer requests large ZIPs in 4 MiB ranges, retries interrupted parts and falls back to a single download if ranges are unavailable. It checks the complete ZIP before extraction. You can also download both files in your browser and use the local copy. The manifest must be next to the ZIP unless you specify `-Checksums`. Set `-InstallDir` to choose a parent folder or add `-NoLaunch` to install without starting the app.
 
 ```powershell
-.\scripts\install.ps1 -Archive "$HOME\Downloads\PromptAcorn-v1.0.2-win-x64.zip" -InstallDir "$HOME\Apps\PromptAcorn"
+.\scripts\install.ps1 -Archive "$HOME\Downloads\PromptAcorn-v1.0.3-win-x64.zip" -InstallDir "$HOME\Apps\PromptAcorn"
 ```
 
 Without the script, check the ZIP in PowerShell.
 
 ```powershell
-Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.2-win-x64.zip" -Algorithm SHA256
+Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.3-win-x64.zip" -Algorithm SHA256
 ```
 
 Match all 64 characters with the ZIP's line in `SHA256SUMS.txt`. Extract the full ZIP into a **new** folder. Open `PromptAcorn.exe` and confirm the library appears. If Windows blocks a file, keep its protections enabled. A checksum compares file contents and does not authenticate the publisher.
 
 ## 安装橡果签
 
-**[下载 Windows x64 单文件 EXE · v1.0.2](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe)** · [EXE 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256) · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64.zip) · [ZIP 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/SHA256SUMS.txt)
+**[下载 Windows x64 单文件 EXE · v1.0.3](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe)** · [EXE 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe.sha256) · [便携版 ZIP](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64.zip) · [ZIP 校验值](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/SHA256SUMS.txt)
 
-[一句话安装 ZIP 版](#一句话安装-zip-版) · [手动安装 ZIP 版](#手动安装-zip-版) · [发布说明](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.2)
+[一句话安装 ZIP 版](#一句话安装-zip-版) · [手动安装 ZIP 版](#手动安装-zip-版) · [发布说明](https://github.com/wind127/prompt-acorn/releases/tag/v1.0.3)
 
 两个版本均未签名，共用 `%APPDATA%\PromptAcorn` 中的资料库。保存提示词无需管理员权限、开发环境或 AI 密钥。
 
 ### 直接运行单文件 EXE
 
-下载 EXE，打开对应的 [SHA-256 校验文件](https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-v1.0.2-win-x64-fast.exe.sha256)，将其中全部 64 位哈希与下面的 PowerShell 命令输出核对。若不一致请停止，保留 Windows 安全设置。
+下载 EXE，打开对应的 [SHA-256 校验文件](https://github.com/wind127/prompt-acorn/releases/download/v1.0.3/PromptAcorn-v1.0.3-win-x64-fast.exe.sha256)，将其中全部 64 位哈希与下面的 PowerShell 命令输出核对。若不一致请停止，保留 Windows 安全设置。
 
 ```powershell
-Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.2-win-x64-fast.exe" -Algorithm SHA256
+Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.3-win-x64-fast.exe" -Algorithm SHA256
 ```
 
 升级或切换版本前，请先在托盘菜单中选择「退出」。直接关闭窗口只会隐藏应用。校验通过后，双击 EXE 即可打开。程序会自动解压到临时目录，需预留约 400 MB 空间。退出应用后，程序会清理这些临时文件。
@@ -88,7 +88,7 @@ Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.2-win-x64-fast.exe" 
 下载 ZIP 和 `SHA256SUMS.txt`，在 PowerShell 中运行以下命令。
 
 ```powershell
-Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.2-win-x64.zip" -Algorithm SHA256
+Get-FileHash -LiteralPath "$HOME\Downloads\PromptAcorn-v1.0.3-win-x64.zip" -Algorithm SHA256
 ```
 
 将输出的全部 64 位哈希与 `SHA256SUMS.txt` 中 ZIP 对应的校验值核对。若不一致，请停止安装。校验通过后，将 ZIP 完整解压到新文件夹，双击 `PromptAcorn.exe`。若 Windows 阻止运行，请保留安全设置。校验值可检查文件完整性，无法证明发布者身份。

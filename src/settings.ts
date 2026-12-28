@@ -32,15 +32,16 @@ function merge(previous: Values, patch: SettingsPatch): Values {
     if (!fields.includes(name) || typeof value !== 'string' ||
         value.length > 16_384 || /[\u0000-\u001f\u007f]/.test(value)) invalid()
   }
+  // The UI stays in the current language until the whole update succeeds.
   const lang = patch.lang ?? previous.lang
   if (lang !== 'en' && lang !== 'zh') invalid()
-  const shortcut = normalizeShortcut(patch.shortcut ?? previous.shortcut, lang)
+  const shortcut = normalizeShortcut(patch.shortcut ?? previous.shortcut, previous.lang)
   const endpoint = (patch.endpoint ?? previous.endpoint).trim()
   const model = (patch.model ?? previous.model).trim()
   const key = (patch.key ?? previous.key).trim()
-  const target = endpoint ? endpointFor(endpoint, lang) : ''
-  if (previous.key && patch.key === undefined && target !== endpointFor(previous.endpoint, lang)) {
-    throw new Error(lang === 'zh' ? '更换接口时请重新输入密钥或清除旧密钥。'
+  const target = endpoint ? endpointFor(endpoint, previous.lang) : ''
+  if (previous.key && patch.key === undefined && target !== endpointFor(previous.endpoint, previous.lang)) {
+    throw new Error(previous.lang === 'zh' ? '更换接口时请重新输入密钥或清除旧密钥。'
       : 'Re-enter or clear your API key when changing endpoints.')
   }
   if (key && !endpoint) invalid()
@@ -106,20 +107,20 @@ export class Preferences {
         try {
           ai = await this.vault.seal(JSON.stringify({ endpoint, model, key }))
         } catch {
-          throw new Error(lang === 'zh' ? '系统加密服务不可用，设置未保存。'
+          throw new Error(this.lang === 'zh' ? '系统加密服务不可用，设置未保存。'
             : 'System encryption unavailable. Settings were not saved.')
         }
       }
       const changed = shortcut !== this.shortcut
       if (changed && !bind(shortcut)) {
-        throw new Error(lang === 'zh' ? '快捷键已占用，请选择其他组合。'
+        throw new Error(this.lang === 'zh' ? '快捷键已占用，请选择其他组合。'
           : 'That shortcut is unavailable. Choose another combination.')
       }
       try {
         writeAtomic(this.file, JSON.stringify({ lang, shortcut, ai }))
       } catch {
         if (changed) unbind(shortcut)
-        throw new Error(lang === 'zh' ? '无法写入设置，请检查存储空间或权限。'
+        throw new Error(this.lang === 'zh' ? '无法写入设置，请检查存储空间或权限。'
           : 'Cannot write settings. Check storage and permissions.')
       }
       if (changed) unbind(this.shortcut)
