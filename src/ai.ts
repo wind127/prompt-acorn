@@ -47,7 +47,7 @@ export function endpointFor(endpoint: string, lang: AIRequest['lang'] = 'en'): s
 }
 
 function variables(text: string): string[] {
-  return [...new Set(text.match(/{{[^{}\r\n]+}}/g) ?? [])]
+  return text.match(/{{[^{}\r\n]+}}/g) ?? []
 }
 
 /** Also used by the paired evaluation so it exercises the same instructions. */
@@ -82,9 +82,15 @@ export function modelMessages(request: AIRequest) {
 }
 
 export function validateSuggestion(request: AIRequest, output: string): string {
-  if (request.kind === 'refine' &&
-    [request.locked ?? '', ...variables(request.text)].some(part => !output.includes(part))) {
-    throw error(request.lang, 'changed')
+  if (request.kind === 'refine') {
+    if (request.locked && !output.includes(request.locked)) throw error(request.lang, 'changed')
+    const remaining = new Map<string, number>()
+    for (const slot of variables(output)) remaining.set(slot, (remaining.get(slot) ?? 0) + 1)
+    for (const slot of variables(request.text)) {
+      const count = remaining.get(slot) ?? 0
+      if (!count) throw error(request.lang, 'changed')
+      remaining.set(slot, count - 1)
+    }
   }
   return output
 }

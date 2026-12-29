@@ -322,3 +322,10 @@ test('offline endpoint returns a generic error', async () => {
   close()
   await assert.rejects(ask(config, run, signal()), /Cannot reach/)
 })
+
+test('keep repeated template slots when refining a reusable prompt', () => {
+  const draft: AIRequest = { kind: 'refine', lang: 'en', text: 'Title: {{topic}}. Explain {{topic}}.' }
+  assert.throws(() => validateSuggestion(draft, 'Explain {{topic}}.'), /variable/)
+  const revised = 'Title: {{topic}}. Explain {{topic}} to {{reader}}.'
+  assert.equal(validateSuggestion(draft, revised), revised)
+})
