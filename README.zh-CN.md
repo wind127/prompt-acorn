@@ -4,7 +4,7 @@
 
 **只记得「别猜负责人」这几个字，也能找回整条提示词。**
 
-开会、写稿或写代码时，在 Windows 上按 **Ctrl + Alt + Space** 随手记下半句话。哪怕后来改过标题、重写过提示词，搜最初的原话也能从本地库找回选定的版本。
+开会、写稿或写代码时，按 Windows 版默认的全局快捷键 **Ctrl + Alt + Space** 记下半句话。哪怕后来改过标题、重写过提示词，搜最初的原话也能从本地库找回选定的版本。
 
 <a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo-zh-CN.mp4">
   <picture>

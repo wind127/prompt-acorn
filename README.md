@@ -4,7 +4,7 @@
 
 **You remember “don’t guess the owner.” That’s enough to find the prompt.**
 
-Writing meeting notes or code on Windows? Press **Ctrl + Alt + Space** to save a rough prompt from any app. PromptAcorn keeps your original wording searchable in a local library, even after you rewrite the prompt.
+Writing meeting notes or code on Windows? Use the default global hotkey **Ctrl + Alt + Space** to save a rough prompt from any app. Search your local library by the original wording, even after you rewrite the prompt.
 
 <a href="https://github.com/wind127/prompt-acorn/releases/download/v1.0.2/PromptAcorn-demo.mp4">
   <picture>
