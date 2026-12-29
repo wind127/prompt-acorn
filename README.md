@@ -27,7 +27,7 @@ Follow https://github.com/wind127/prompt-acorn/blob/main/INSTALL.md to verify an
 
 **Prefer a single file?** [Check the EXE checksum](INSTALL.md#run-the-single-exe), then double-click it. Quit any older copy from the system tray first. Both builds use the same library. [Offline ZIP instructions](INSTALL.md#manual-or-offline-install).
 
-**Try it without an account or API key.** Press **Ctrl + Alt + Space**, save `don’t guess the owner`, then search for `owner` in the library. [Save a Codex completion the same way](#save-a-codex-completion-for-later).
+**Try it without an account or API key.** Press your Quick capture shortcut. The default is **Ctrl + Alt + Space**. If you followed the demo and changed it to **Ctrl + Alt + K**, use that instead. Save `don’t guess the owner`, then search for `owner` in the library. [Save a Codex completion the same way](#save-a-codex-completion-for-later).
 
 **Switch languages.** In **Settings → Language**, choose **English** or **简体中文** and click **Save settings**. The main window, Quick capture and tray menu switch immediately. Dates in version history follow the same setting. Switching keeps your drafts and any values you’ve entered for variables. PromptAcorn remembers your language after a restart.
 
