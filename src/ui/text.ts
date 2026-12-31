@@ -1,3 +1,5 @@
+import { folded, occurrences } from '../search'
+
 export const tokens = (text: string) =>
   Array.from(new Set(Array.from(text.matchAll(/{{([^{}\r\n]+)}}/g), (m) => m[1])))
 export function fill(text: string, fields: Record<string, string>) {
@@ -15,6 +17,12 @@ export const splitTags = (text: string) =>
     )
   )
 export function pieces(text: string, query: string) {
-  if (!query.trim()) return [text]
-  return text.split(new RegExp('(' + query.trim().replace(/[.*+?^$()|[\]\\]/g, '\\$&') + ')', 'ig'))
+  const parts: string[] = []
+  let cursor = 0
+  for (const { start, end } of occurrences(text, folded(query))) {
+    parts.push(text.slice(cursor, start), text.slice(start, end))
+    cursor = end
+  }
+  parts.push(text.slice(cursor))
+  return parts
 }

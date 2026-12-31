@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { DatabaseSync } from 'node:sqlite'
+import { compact, folded, occurrences } from './search'
 
 type Revision = { body: string; at: number }
 type Current = {
@@ -71,14 +72,6 @@ function automaticTitle(body: string) {
   return Array.from(first.slice(0, 96)).slice(0, 48).join('').trimEnd()
 }
 
-function compact(s: string) {
-  return s.replace(/\s+/gu, ' ').trim()
-}
-
-function folded(s: string) {
-  return compact(s).toLowerCase()
-}
-
 function fields(entry: Current): [Hit['source'], string][] {
   return [
     ['title', entry.title], ['body', entry.body], ['original', entry.original],
@@ -86,20 +79,25 @@ function fields(entry: Current): [Hit['source'], string][] {
   ]
 }
 
-function match(value: string, needle: string, source: Hit['source']) {
+function score(terms: string, needle: string) {
+  const start = terms.indexOf(needle)
+  if (start < 0) return 0
+  // Exact phrase, then prefix. Within a tier a shorter field is stronger.
+  // Count Unicode code points just as SQLite length() does for revisions.
+  const size = terms.length - (terms.match(/[\udc00-\udfff]/g)?.length ?? 0)
+  return (terms === needle ? 2 : start === 0 ? 1 : 0) + 1 / size
+}
+
+function snippet(value: string, needle: string) {
   const line = compact(value)
-  const lower = line.toLowerCase()
-  const start = lower.indexOf(needle)
-  if (start === -1) return
-  // Prefer a complete phrase, then a prefix. A shorter field is stronger
-  // evidence than an incidental mention in a long paragraph.
-  const score = (lower === needle ? 2 : start === 0 ? 1 : 0) + needle.length / lower.length
+  const found = occurrences(line, needle).next().value
+  check(found, 'No matching text in search result')
+  const { start, end } = found
   let left = start < 50 ? 0 : start - 36
-  let right = Math.min(line.length, start + needle.length + 64)
+  let right = Math.min(line.length, end + 64)
   if (/[\udc00-\udfff]/.test(line.charAt(left))) left--
   if (/[\udc00-\udfff]/.test(line.charAt(right))) right++
-  const snippet = (left ? '…' : '') + line.slice(left, right) + (right < line.length ? '…' : '')
-  return { source, snippet, score }
+  return (left ? '…' : '') + line.slice(left, right) + (right < line.length ? '…' : '')
 }
 
 function markdownText(s: string) {
@@ -225,30 +223,49 @@ export class Library {
   list(query = ''): Hit[] {
     text(query, true)
     const needle = folded(query)
-    const sql = needle ? `
-      WHERE instr(terms, ?) > 0 OR id IN (SELECT card FROM revisions WHERE instr(terms, ?) > 0)
-    ` : ''
-    const matches = this.db.prepare('SELECT doc FROM cards ' + sql + ' ORDER BY updated DESC, rowid DESC')
-      .all(...(needle ? [needle, needle] : []))
-    if (!needle) return matches.map(({ doc }) => ({ ...JSON.parse(doc as string), source: '', snippet: '' }))
-    const history = this.db.prepare(`
-      SELECT body FROM revisions WHERE card=? AND instr(terms, ?) > 0 ORDER BY rowid DESC LIMIT 1
-    `)
-    const ranked = matches.map(({ doc }) => {
+    if (!needle) {
+      const cards = this.db.prepare('SELECT doc FROM cards ORDER BY updated DESC, rowid DESC').all()
+      return cards.map(({ doc }) => ({ ...JSON.parse(doc as string), source: '', snippet: '' }))
+    }
+
+    // Rank matching revisions before loading the text. Only the strongest
+    // revision for each card crosses the SQLite boundary, newest on ties.
+    type Evidence = { value: string; score: number; source: Hit['source'] }
+    const matches = this.db.prepare(`
+      WITH ranked AS (
+        SELECT card, rowid AS revision,
+               row_number() OVER (
+                 PARTITION BY card
+                 ORDER BY (instr(terms, $needle) = 1) DESC, length(terms), rowid DESC
+               ) AS rank
+        FROM revisions WHERE instr(terms, $needle) > 0
+      )
+      SELECT c.doc, instr(c.terms, $needle) AS live, r.body AS previous
+      FROM cards c
+      LEFT JOIN ranked h ON h.card = c.id AND h.rank = 1
+      LEFT JOIN revisions r ON r.rowid = h.revision
+      WHERE live > 0 OR h.revision IS NOT NULL
+      ORDER BY c.updated DESC, c.rowid DESC
+    `).all({ $needle: needle })
+    const ranked = matches.map(({ doc, live, previous }) => {
       const card = JSON.parse(doc as string) as Current
-      let best
-      for (const [source, value] of fields(card)) {
-        const candidate = match(value, needle, source)
-        if (candidate && (!best || candidate.score > best.score)) best = candidate
+      let best: Evidence | undefined
+      if (live) {
+        for (const [source, value] of fields(card)) {
+          const rank = score(folded(value), needle)
+          if (rank > (best?.score ?? 0)) best = { source, value, score: rank }
+        }
       }
-      if (!best) {
-        const value = history.get(card.id, needle)!.body as string
-        best = match(value, needle, 'history')!
-      } else if (best.source === 'title' && card.body !== card.original && card.title === automaticTitle(card.original)) {
+      if (typeof previous === 'string') {
+        const rank = score(folded(previous), needle)
+        if (rank > (best?.score ?? 0)) best = { value: previous, source: 'history', score: rank }
+      }
+      check(best, 'No matching field for search result')
+      if (best.source === 'title' && card.body !== card.original && card.title === automaticTitle(card.original)) {
         // The generated title quotes the original. Show where the phrase came from.
         best.source = 'original'
       }
-      return { hit: { ...card, source: best.source, snippet: best.snippet }, score: best.score }
+      return { hit: { ...card, source: best.source, snippet: snippet(best.value, needle) }, score: best.score }
     })
     // Stable sort preserves the recency ordering for equally specific hits.
     return ranked.sort((a, b) => b.score - a.score).map(r => r.hit)

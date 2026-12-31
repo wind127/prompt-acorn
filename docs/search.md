@@ -2,6 +2,10 @@
 
 A draft starts with “把会议记录变成待办，别猜负责人”. Its author later renames it and rewrites the prompt to produce a table. A search for **别猜** still finds that prompt, with the original line as evidence. The selected result opens the current version.
 
+The source build compares the strongest matching revision with the title, current text, first draft, tags and group. An exact phrase in an older revision can outrank a passing mention in the current prompt. Equal matches prefer a current field, then the newest matching revision. The result includes the matching excerpt. Open **Version history** to read the earlier text.
+
+Search and highlighting use the same whitespace and lowercase rules. A query such as `keep lines` also highlights those words across a line break. The detail view retains the original spacing.
+
 ## What changed after the first run
 
 Sorting all matches by edit time put the intended result in the first three for **51 of 100** synthetic tasks. Newer prompts often mentioned the same phrase in a long example. The library now prefers an exact field match, then a prefix. Within each tier a phrase in a shorter field ranks higher. Recent edits break ties. The same fixture reached **100 of 100** after the change.
